@@ -18,7 +18,7 @@ FetchContent_Declare(
         GIT_REPOSITORY https://github.com/libsdl-org/SDL
         GIT_TAG release-3.4.x
 )
-FetchContent_MakeAvailable(SDL)
+FetchContent_MakeAvailable(SDL3)
 
 add_executable(WaveSurvivalPrototype
         src/main.cpp)
