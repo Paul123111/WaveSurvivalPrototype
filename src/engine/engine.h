@@ -1,0 +1,25 @@
+#ifndef WAVESURVIVALPROTOTYPE_ENGINE_H
+#define WAVESURVIVALPROTOTYPE_ENGINE_H
+#include "SDL3/SDL_events.h"
+#include "SDL3/SDL_video.h"
+
+
+class Engine {
+private:
+    SDL_Window *window;
+    SDL_Event event;
+    bool game_loop_running = true;
+public:
+    // engine starting
+    void start();
+    void run();
+    void close();
+
+    // game loop
+    void input();
+    void update();
+    void draw();
+};
+
+
+#endif //WAVESURVIVALPROTOTYPE_ENGINE_H

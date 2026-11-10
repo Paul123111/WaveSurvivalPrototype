@@ -21,6 +21,12 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(SDL3)
 
 add_executable(WaveSurvivalPrototype
-        src/main.cpp)
+        src/main.cpp
+        src/engine/engine.cpp
+        src/engine/engine.h
+        src/engine/input.cpp
+        src/engine/update.cpp
+        src/engine/draw.cpp
+)
 
 target_link_libraries(WaveSurvivalPrototype PRIVATE SDL3-shared)
