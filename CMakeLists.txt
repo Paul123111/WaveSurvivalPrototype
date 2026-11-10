@@ -24,15 +24,16 @@ FetchContent_MakeAvailable(SDL3)
 # my libraries
 file(GLOB_RECURSE SOURCE_FILES lib/ecs/*.cpp lib/ecs/*.h)
 add_library(lib_ecs STATIC ${SOURCE_FILES})
-target_include_directories(lib_ecs INTERFACE "${CMAKE_SOURCE_DIR}/lib/ecs" )
+target_include_directories(lib_ecs PUBLIC "${CMAKE_SOURCE_DIR}/lib/ecs")
 
+file(GLOB_RECURSE SOURCE_FILES lib/engine/*.cpp lib/engine/*.h)
+add_library(lib_engine STATIC ${SOURCE_FILES})
+target_include_directories(lib_engine PUBLIC "${CMAKE_SOURCE_DIR}/lib/engine")
+target_link_libraries(lib_engine PUBLIC lib_ecs SDL3-shared)
+
+# src code
 add_executable(WaveSurvivalPrototype
         src/main.cpp
-        src/engine/engine.cpp
-        src/engine/engine.h
-        src/engine/input.cpp
-        src/engine/update.cpp
-        src/engine/draw.cpp
 )
 
-target_link_libraries(WaveSurvivalPrototype PRIVATE SDL3-shared lib_ecs)
+target_link_libraries(WaveSurvivalPrototype PRIVATE SDL3-shared lib_engine)

@@ -1,6 +1,6 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
-#include "engine/engine.h"
+#include <engine.h>
 
 int main(int argc, char *argv[]) {
     // Create game engine

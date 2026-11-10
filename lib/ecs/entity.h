@@ -13,5 +13,4 @@ public:
     void render();
 };
 
-
 #endif //WAVESURVIVALPROTOTYPE_ENTITY_H
