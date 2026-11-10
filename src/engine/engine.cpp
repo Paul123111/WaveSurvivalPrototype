@@ -4,7 +4,7 @@
 void Engine::start() {
     game_loop_running = true;
     SDL_Init(SDL_INIT_VIDEO);
-    window = SDL_CreateWindow("SDL3 test", 800, 480, 0);
+    SDL_CreateWindowAndRenderer("SDL3 Test", 800, 480, 0, &window, &renderer);
 }
 
 void Engine::run() {
