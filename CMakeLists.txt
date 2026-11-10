@@ -12,6 +12,7 @@ message(STATUS "Compiler ID:         ${CMAKE_CXX_COMPILER_ID}")
 message(STATUS "Building on platform: ${CMAKE_SYSTEM_NAME}")
 message(STATUS "-------------------------------------------------")
 
+# external libraries
 include(FetchContent)
 FetchContent_Declare(
         SDL3
@@ -19,6 +20,11 @@ FetchContent_Declare(
         GIT_TAG release-3.4.x
 )
 FetchContent_MakeAvailable(SDL3)
+
+# my libraries
+file(GLOB_RECURSE SOURCE_FILES lib/ecs/*.cpp lib/ecs/*.h)
+add_library(lib_ecs STATIC ${SOURCE_FILES})
+target_include_directories(lib_ecs INTERFACE "${CMAKE_SOURCE_DIR}/lib/ecs" )
 
 add_executable(WaveSurvivalPrototype
         src/main.cpp
@@ -29,4 +35,4 @@ add_executable(WaveSurvivalPrototype
         src/engine/draw.cpp
 )
 
-target_link_libraries(WaveSurvivalPrototype PRIVATE SDL3-shared)
+target_link_libraries(WaveSurvivalPrototype PRIVATE SDL3-shared lib_ecs)
