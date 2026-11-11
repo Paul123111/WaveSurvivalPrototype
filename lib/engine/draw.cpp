@@ -5,7 +5,7 @@ void Engine::draw() {
     SDL_RenderClear(m_renderer);
 
     for (uint32_t i = 0; i < MAX_ENTITIES; i++) {
-        m_spriteComponents.getComponentById(EntityId{i})->render(m_renderer);
+        m_spriteComponents.getComponentById(EntityId{i}).render(m_renderer);
     }
 
     SDL_RenderPresent(m_renderer);

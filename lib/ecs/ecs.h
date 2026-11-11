@@ -21,8 +21,8 @@ public:
         components = new T[maxEntities];
     }
 
-    T* getComponentById(EntityId id) {
-        return &components[id.id];
+    T& getComponentById(EntityId id) {
+        return components[id.id];
     };
 
     void addComponent(EntityId id, T component) {
