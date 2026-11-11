@@ -19,21 +19,35 @@ FetchContent_Declare(
         GIT_REPOSITORY https://github.com/libsdl-org/SDL
         GIT_TAG release-3.4.x
 )
-FetchContent_MakeAvailable(SDL3)
+FetchContent_Declare(
+        SDL3_image
+        GIT_REPOSITORY https://github.com/libsdl-org/SDL_image
+        GIT_TAG release-3.4.x
+)
+FetchContent_MakeAvailable(SDL3 SDL3_image)
 
 # my libraries
-file(GLOB_RECURSE SOURCE_FILES lib/ecs/*.cpp lib/ecs/*.h)
-add_library(lib_ecs STATIC ${SOURCE_FILES})
-target_include_directories(lib_ecs PUBLIC "${CMAKE_SOURCE_DIR}/lib/ecs")
+file(GLOB_RECURSE SOURCE_FILES lib/ecs/*.h)
+add_library(lib_ecs INTERFACE ${SOURCE_FILES})
+target_include_directories(lib_ecs INTERFACE "${CMAKE_SOURCE_DIR}/lib/ecs")
 
 file(GLOB_RECURSE SOURCE_FILES lib/engine/*.cpp lib/engine/*.h)
-add_library(lib_engine STATIC ${SOURCE_FILES})
+add_library(lib_engine STATIC ${SOURCE_FILES}
+        lib/engine/components/spriteComponent.cpp
+        lib/engine/components/spriteComponent.h)
 target_include_directories(lib_engine PUBLIC "${CMAKE_SOURCE_DIR}/lib/engine")
-target_link_libraries(lib_engine PUBLIC lib_ecs SDL3-shared)
+target_link_libraries(lib_engine PUBLIC lib_ecs SDL3-shared SDL3_image::SDL3_image)
 
 # src code
 add_executable(WaveSurvivalPrototype
         src/main.cpp
 )
-
 target_link_libraries(WaveSurvivalPrototype PRIVATE SDL3-shared lib_engine)
+
+# add resources dir
+add_custom_target(CopyResources ALL COMMAND ${CMAKE_COMMAND}
+        -E copy_directory
+        "${PROJECT_SOURCE_DIR}/res"
+        ${PROJECT_BINARY_DIR}/res
+)
+add_dependencies(WaveSurvivalPrototype CopyResources)

@@ -2,13 +2,13 @@
 #include <SDL3/SDL.h>
 
 void Engine::start() {
-    game_loop_running = true;
     SDL_Init(SDL_INIT_VIDEO);
-    SDL_CreateWindowAndRenderer("SDL3 Test", 800, 480, 0, &window, &renderer);
+    SDL_CreateWindowAndRenderer("SDL3 Test", 800, 480, 0, &m_window, &m_renderer);
+    m_spriteComponents.addComponent(EntityId{0}, SpriteComponent("res/img/PrototypeTiles.png", 10, 0, m_renderer));
 }
 
 void Engine::run() {
-    while (game_loop_running) {
+    while (!m_quit) {
         input();
         update();
         draw();

@@ -3,16 +3,19 @@
 
 #include <SDL3/SDL.h>
 #include <ecs.h>
-#include <vector>
+
+#include "components/spriteComponent.h"
 
 class Engine
 {
 private:
-    SDL_Window* window = nullptr;
-    SDL_Renderer* renderer = nullptr;
-    SDL_Event event;
-    bool game_loop_running = true;
-    std::vector<Entity> entities;
+    SDL_Window* m_window = nullptr;
+    SDL_Renderer* m_renderer = nullptr;
+    SDL_Event m_event;
+    bool m_quit = false;
+
+    const int MAX_ENTITIES = 1;
+    ComponentArray<SpriteComponent> m_spriteComponents = ComponentArray<SpriteComponent>(MAX_ENTITIES);
 
 public:
     // engine starting
