@@ -12,8 +12,9 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(GoogleTest)
 
 file(GLOB_RECURSE SOURCE_FILES ../*.cpp ../*.h)
-add_library(lib_sparse_set INTERFACE ${SOURCE_FILES})
-target_include_directories(lib_sparse_set INTERFACE "${CMAKE_SOURCE_DIR}/lib/sparse-set")
+add_library(lib_sparse_set STATIC ${SOURCE_FILES})
+target_include_directories(lib_sparse_set PUBLIC "${CMAKE_SOURCE_DIR}/lib/sparse-set")
+target_link_libraries(lib_sparse_set PUBLIC GTest::gtest_main)
 
 add_executable(SparseSetTest sparseSetTest.cpp)
 target_link_libraries(SparseSetTest PRIVATE GTest::gtest_main lib_sparse_set)

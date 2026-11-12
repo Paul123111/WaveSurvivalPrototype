@@ -1,7 +1,9 @@
 #ifndef WAVESURVIVALPROTOTYPE_SPARSESET_H
 #define WAVESURVIVALPROTOTYPE_SPARSESET_H
 
+#include <iosfwd>
 #include <vector>
+#include <string>
 
 // A sparse set is a data structure that allows insertion, lookup, and deletion in O(1) time
 // although it takes up more space
@@ -32,12 +34,22 @@ private:
     int m_maxValue = 0;
 public:
     SparseSet(int maxValue);
+
     void insertValue(int x);
     int searchValue(int x);
     void deleteValue(int x);
+    bool validValue(int x) const;
     void resize(int maxValue);
     void clear();
-    void print();
+    std::vector<int> getDenseSet() const;
+    std::vector<int> getSparseSet() const;
+    int getNumElements() const;
+    int getMaxValue() const;
+
+    // mainly for testing
+    bool operator==(const SparseSet& other) const;
+    static std::string printVector(std::vector<int> vec);
+    void print() const;
 };
 
 #endif //WAVESURVIVALPROTOTYPE_SPARSESET_H
