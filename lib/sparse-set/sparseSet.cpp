@@ -18,7 +18,7 @@ void SparseSet::insertValue(const int x) {
     m_numElements++;
 }
 
-int SparseSet::searchValue(const int x) {
+int SparseSet::searchValue(const int x) const {
     if (!validValue(x)) {
         return -1;
     }
@@ -27,6 +27,13 @@ int SparseSet::searchValue(const int x) {
         return -1;
     }
     return m_denseSet[index];
+}
+
+int SparseSet::searchIndex(const int x) const {
+    if (!validValue(x)) {
+        return -1;
+    }
+    return m_sparseSet[x];
 }
 
 void SparseSet::deleteValue(const int x) {

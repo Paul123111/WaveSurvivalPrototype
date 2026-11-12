@@ -59,7 +59,7 @@ TEST(SparseSetTest, InsertTest) {
     set.print();
 }
 
-TEST(SparseSetTest, SearchTest) {
+TEST(SparseSetTest, SearchValueTest) {
     constexpr int NUMS[] = {15, 16, 0, 17, -1, 8};
     constexpr int MAX_VALUE = 16;
 
@@ -78,6 +78,25 @@ TEST(SparseSetTest, SearchTest) {
     }
 
     EXPECT_EQ(set.searchValue(5), -1);
+    set.print();
+}
+
+TEST(SparseSetTest, SearchIndexTest) {
+    constexpr int NUMS[] = {15, 16, 0, 17, -1, 8};
+    constexpr int MAX_VALUE = 16;
+
+    SparseSet set = SparseSet(MAX_VALUE);
+    set.searchIndex(0);
+    for (int n : NUMS) {
+        set.insertValue(n);
+    }
+
+    EXPECT_EQ(set.searchIndex(15), 0);
+    EXPECT_EQ(set.searchIndex(16), 1);
+    EXPECT_EQ(set.searchIndex(0), 2);
+    EXPECT_EQ(set.searchIndex(17), -1);
+    EXPECT_EQ(set.searchIndex(-1), -1);
+    EXPECT_EQ(set.searchIndex(8), 3);
     set.print();
 }
 

@@ -36,7 +36,8 @@ public:
     SparseSet(int maxValue);
 
     void insertValue(int x);
-    int searchValue(int x);
+    int searchValue(int x) const;
+    int searchIndex(int x) const; // like searchValue but it just returns the denseSet index
     void deleteValue(int x);
     bool validValue(int x) const;
     void resize(int maxValue);
