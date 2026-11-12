@@ -14,7 +14,7 @@ private:
     SDL_Event m_event;
     bool m_quit = false;
 
-    const int MAX_ENTITIES = 1;
+    const int MAX_ENTITIES = 32;
     ComponentArray<SpriteComponent> m_spriteComponents = ComponentArray<SpriteComponent>(MAX_ENTITIES);
 
 public:

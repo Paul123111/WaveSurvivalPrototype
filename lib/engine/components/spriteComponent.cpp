@@ -55,8 +55,8 @@ SpriteComponent::SpriteComponent(SpriteComponent&& other) noexcept
 
 SpriteComponent& SpriteComponent::operator=(SpriteComponent&& other) noexcept {
     if (this != &other) {
-        if (m_texture) SDL_DestroyTexture(m_texture);  // free what we had
-        m_texture = std::exchange(other.m_texture, nullptr);  // steal theirs
+        if (m_texture) SDL_DestroyTexture(m_texture);
+        m_texture = std::exchange(other.m_texture, nullptr);
         m_x = other.m_x;
         m_y = other.m_y;
         m_width = other.m_width;

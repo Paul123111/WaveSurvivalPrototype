@@ -27,6 +27,10 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(SDL3 SDL3_image)
 
 # my libraries
+file(GLOB_RECURSE SOURCE_FILES lib/sparse-set/*.cpp lib/sparse-set/*.h)
+add_library(lib_sparse_set INTERFACE ${SOURCE_FILES})
+target_include_directories(lib_sparse_set INTERFACE "${CMAKE_SOURCE_DIR}/lib/sparse-set")
+
 file(GLOB_RECURSE SOURCE_FILES lib/ecs/*.h)
 add_library(lib_ecs INTERFACE ${SOURCE_FILES})
 target_include_directories(lib_ecs INTERFACE "${CMAKE_SOURCE_DIR}/lib/ecs")

@@ -16,6 +16,7 @@ class ComponentArray
 {
 private:
     T* components;
+
 public:
     ComponentArray(int maxEntities) {
         components = new T[maxEntities];
@@ -27,6 +28,10 @@ public:
 
     void addComponent(EntityId id, T component) {
         components[id.id] = std::move(component);
+    }
+
+    T* getComponents() {
+        return components;
     }
 };
 
