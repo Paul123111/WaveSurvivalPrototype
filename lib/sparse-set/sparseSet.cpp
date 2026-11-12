@@ -45,15 +45,23 @@ bool SparseSet::validValue(const int x) const {
     return x >= 0 && x <= m_maxValue;
 }
 
-// TODO fix bugs for resize relating to dense set and num elements
 void SparseSet::resize(const int maxValue) {
+    // will properly delete every value if sparse set is made smaller
+    // not super optimised but this probably wont be used much
+    if (maxValue < m_maxValue) {
+        for (int i = maxValue+1; i < m_maxValue+1; i++) {
+            deleteValue(i);
+        }
+    }
     m_maxValue = maxValue;
     m_sparseSet.resize(maxValue+1, -1);
 }
 
 void SparseSet::clear() {
+    // not 100% optimal, will make better if it becomes a problem
     m_denseSet.clear();
     m_sparseSet.clear();
+    m_sparseSet.resize(m_maxValue+1, -1);
     m_numElements = 0;
 }
 
