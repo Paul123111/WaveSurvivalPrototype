@@ -3,19 +3,43 @@
 
 void Engine::start() {
     SDL_Init(SDL_INIT_VIDEO);
-    SDL_CreateWindowAndRenderer("SDL3 Test", 800, 480, 0, &m_window, &m_renderer);
-    m_spriteComponents.addComponent(EntityId{0}, SpriteComponent("res/img/PrototypeTiles.png", 10, 0, m_renderer));
-    m_spriteComponents.addComponent(EntityId{1}, SpriteComponent("res/img/02-potion.png", 200, 200, m_renderer));
+    m_window = SDL_CreateWindow("WaveSurvivalPrototype", 800, 480, 0);
+    m_renderer = std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>>(
+            SDL_CreateRenderer(m_window, NULL),
+            SDL_DestroyRenderer
+    );
+    m_textureManager = TextureManager(m_renderer.get());
+    loadScene();
 }
 
 void Engine::run() {
     while (!m_quit) {
         input();
         update();
-        draw();
+        render();
     }
 }
 
 void Engine::close() {
     SDL_Quit();
+}
+
+void Engine::loadScene() {
+    m_currentScene.initScene(m_textureManager);
+}
+
+void Engine::input() {
+    while( SDL_PollEvent( &m_event ) != 0 ) {
+        if( m_event.type == SDL_EVENT_QUIT ) {
+            m_quit = true;
+        }
+    }
+}
+
+void Engine::update() {
+
+}
+
+void Engine::render() {
+    m_systemRenderer.render(m_renderer.get(), m_currentScene);
 }

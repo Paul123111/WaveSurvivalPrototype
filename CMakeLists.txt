@@ -42,7 +42,10 @@ target_link_libraries(lib_ecs INTERFACE lib_sparse_set)
 file(GLOB_RECURSE SOURCE_FILES lib/engine/*.cpp lib/engine/*.h)
 add_library(lib_engine STATIC ${SOURCE_FILES}
         lib/engine/components/spriteComponent.cpp
-        lib/engine/components/spriteComponent.h)
+        lib/engine/components/spriteComponent.h
+        lib/engine/components/transformComponent.cpp
+        lib/engine/components/transformComponent.h
+)
 target_include_directories(lib_engine PUBLIC "${CMAKE_SOURCE_DIR}/lib/engine")
 target_link_libraries(lib_engine PUBLIC lib_ecs SDL3-shared SDL3_image::SDL3_image)
 

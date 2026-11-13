@@ -1,21 +1,24 @@
 #ifndef WAVESURVIVALPROTOTYPE_ENGINE_H
 #define WAVESURVIVALPROTOTYPE_ENGINE_H
 
+#include <functional>
+#include <memory>
 #include <SDL3/SDL.h>
-#include <ecs.h>
-
-#include "components/spriteComponent.h"
+#include "scene.h"
+#include "systemRenderer.h"
+#include "systemResources.h"
 
 class Engine
 {
 private:
     SDL_Window* m_window = nullptr;
-    SDL_Renderer* m_renderer = nullptr;
+    std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>> m_renderer;
     SDL_Event m_event;
     bool m_quit = false;
 
-    const int MAX_ENTITIES = 32;
-    ComponentArray<SpriteComponent> m_spriteComponents = ComponentArray<SpriteComponent>(MAX_ENTITIES);
+    Scene m_currentScene;
+    SystemRenderer m_systemRenderer;
+    TextureManager m_textureManager = TextureManager(m_renderer.get());
 
 public:
     // engine starting
@@ -26,7 +29,10 @@ public:
     // game loop
     void input();
     void update();
-    void draw();
+    void render();
+
+    // scene functions
+    void loadScene();
 };
 
 
