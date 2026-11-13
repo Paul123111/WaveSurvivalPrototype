@@ -1,11 +1,12 @@
 #ifndef WAVESURVIVALPROTOTYPE_SPRITECOMPONENT_H
 #define WAVESURVIVALPROTOTYPE_SPRITECOMPONENT_H
 
+#include "systemResources.h"
 #include "SDL3/SDL_render.h"
 
 struct SpriteComponent
 {
-    SDL_Texture* texture;
+    int textureId = 0;
     int width, height = 0;
 };
 

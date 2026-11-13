@@ -6,8 +6,11 @@
 class SystemRenderer
 {
 private:
+    SDL_Renderer* m_renderer;
+    TextureManager* m_textureManager;
 public:
-    void render(SDL_Renderer* renderer, Scene& scene);
+    SystemRenderer(SDL_Renderer* renderer, TextureManager* textureManager);
+    void render(Scene& scene) const;
 };
 
 

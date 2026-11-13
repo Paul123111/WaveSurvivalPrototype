@@ -9,6 +9,7 @@ void Engine::start() {
             SDL_DestroyRenderer
     );
     m_textureManager = TextureManager(m_renderer.get());
+    m_systemRenderer = SystemRenderer(m_renderer.get(), &m_textureManager);
     loadScene();
 }
 
@@ -41,5 +42,5 @@ void Engine::update() {
 }
 
 void Engine::render() {
-    m_systemRenderer.render(m_renderer.get(), m_currentScene);
+    m_systemRenderer.render(m_currentScene);
 }

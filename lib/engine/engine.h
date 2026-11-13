@@ -17,8 +17,8 @@ private:
     bool m_quit = false;
 
     Scene m_currentScene;
-    SystemRenderer m_systemRenderer;
-    TextureManager m_textureManager = TextureManager(m_renderer.get());
+    SystemRenderer m_systemRenderer = SystemRenderer(nullptr, nullptr);
+    TextureManager m_textureManager = TextureManager(nullptr);
 
 public:
     // engine starting
