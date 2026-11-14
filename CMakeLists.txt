@@ -62,6 +62,6 @@ endif()
 add_custom_target(CopyResources ALL COMMAND ${CMAKE_COMMAND}
         -E copy_directory
         "${PROJECT_SOURCE_DIR}/res"
-        ${PROJECT_BINARY_DIR}/res
+        "${PROJECT_BINARY_DIR}/res"
 )
 add_dependencies(WaveSurvivalPrototype CopyResources)

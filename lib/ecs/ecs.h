@@ -1,6 +1,9 @@
 #ifndef WAVESURVIVALPROTOTYPE_ECS_H
 #define WAVESURVIVALPROTOTYPE_ECS_H
+
 #include <cassert>
+#include <iostream>
+#include <ostream>
 #include <sparseSet.h>
 #include <utility>
 #include <vector>
@@ -16,7 +19,7 @@ public:
     ComponentArray(int maxEntities) : sparseSet(maxEntities) {}
 
     T& getComponent(int entityId) {
-        int index = sparseSet.searchValue(entityId);
+        int index = sparseSet.searchIndex(entityId);
         assert(index != -1);
         return components[index];
     }
@@ -24,6 +27,10 @@ public:
     void addComponent(int entityId, T component) {
         sparseSet.insertValue(entityId);
         components.push_back(std::move(component));
+    }
+
+    std::vector<T> getComponentsVector() {
+        return components;
     }
 };
 

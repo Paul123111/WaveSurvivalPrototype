@@ -12,6 +12,7 @@ file(GLOB_RECURSE TEST_FILES ${CMAKE_SOURCE_DIR}/lib/engine/test/*.cpp)
 add_executable(EngineTest ${TEST_FILES})
 target_link_libraries(EngineTest PRIVATE GTest::gtest_main lib_engine)
 
+# dlls
 if(WIN32)
     foreach(tgt SparseSetTest EcsTest EngineTest)
         add_custom_command(TARGET ${tgt} POST_BUILD
@@ -22,6 +23,13 @@ if(WIN32)
         )
     endforeach()
 endif()
+
+# add resources dir
+add_custom_target(CopyResourcesTest ALL COMMAND ${CMAKE_COMMAND}
+        -E copy_directory
+        "${PROJECT_SOURCE_DIR}/res"
+        "${PROJECT_BINARY_DIR}/test/res"
+)
 
 gtest_discover_tests(SparseSetTest)
 gtest_discover_tests(EcsTest)
