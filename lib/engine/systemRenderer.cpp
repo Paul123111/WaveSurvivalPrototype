@@ -26,3 +26,11 @@ void SystemRenderer::render(Scene& scene) const {
     }
     SDL_RenderPresent(m_renderer);
 }
+
+SDL_Renderer* SystemRenderer::getRenderer() const {
+    return m_renderer;
+}
+
+TextureManager* SystemRenderer::getTextureManager() const {
+    return m_textureManager;
+}

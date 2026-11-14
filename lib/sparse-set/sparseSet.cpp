@@ -10,12 +10,13 @@ SparseSet::SparseSet(const int maxValue) :
     m_sparseSet.resize(maxValue+1, -1);
 }
 
-void SparseSet::insertValue(const int x) {
+bool SparseSet::insertValue(const int x) {
     // check x is valid and that x is not already in set
-    if (!validValue(x) || m_sparseSet[x] != -1) return;
+    if (!validValue(x) || m_sparseSet[x] != -1) return false;
     m_denseSet.push_back(x);
     m_sparseSet[x] = m_numElements;
     m_numElements++;
+    return true;
 }
 
 int SparseSet::searchValue(const int x) const {
@@ -36,9 +37,9 @@ int SparseSet::searchIndex(const int x) const {
     return m_sparseSet[x];
 }
 
-void SparseSet::deleteValue(const int x) {
+bool SparseSet::deleteValue(const int x) {
     // replace x with the last element of the set, then delete the last element of set
-    if (searchValue(x) == -1) return;
+    if (searchValue(x) == -1) return false;
     const int xDenseIndex = m_sparseSet[x];
     const int lastDenseElement = m_denseSet.back();
     m_sparseSet[x] = -1;
@@ -46,6 +47,7 @@ void SparseSet::deleteValue(const int x) {
     m_denseSet[xDenseIndex] = lastDenseElement;
     m_denseSet.pop_back();
     m_numElements--;
+    return true;
 }
 
 bool SparseSet::validValue(const int x) const {

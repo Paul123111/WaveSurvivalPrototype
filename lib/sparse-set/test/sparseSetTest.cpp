@@ -38,7 +38,8 @@ TEST(SparseSetTest, InsertTest) {
 
     SparseSet set = SparseSet(MAX_VALUE);
     for (int n : VALID_NUMS) {
-        set.insertValue(n);
+        bool insertWorked = set.insertValue(n);
+        EXPECT_TRUE(insertWorked);
     }
 
     constexpr int IDENTICAL_VALID_NUM = VALID_NUMS[0];
@@ -46,7 +47,8 @@ TEST(SparseSetTest, InsertTest) {
 
     constexpr int INVALID_NUMS[] = {-1, 9, INT_MAX};
     for (int n : INVALID_NUMS) {
-        set.insertValue(n);
+        bool insertWorked = set.insertValue(n);
+        EXPECT_FALSE(insertWorked);
     }
 
     EXPECT_EQ(set.getNumElements(), VALID_NUMS_SIZE);
@@ -110,10 +112,17 @@ TEST(SparseSetTest, DeleteTest) {
         set.insertValue(n);
     }
 
-    constexpr int DELETE_NUMS1[] = {15, 16, 2, 4};
-    constexpr int DELETE_NUMS2[] = {0, 17, -1, 8};
+    constexpr int DELETE_NUMS1[] = {15, 16};
+    constexpr int DELETE_NUMS_NOT_EXISTING[] = {2, 4};
+    constexpr int DELETE_NUMS2[] = {0, 8};
+    constexpr int DELETE_NUMS_INVALID[] = {-1, 17};
     for (int n : DELETE_NUMS1) {
-        set.deleteValue(n);
+        bool deleteWorked = set.deleteValue(n);
+        EXPECT_TRUE(deleteWorked);
+    }
+    for (int n : DELETE_NUMS_NOT_EXISTING) {
+        bool deleteWorked = set.deleteValue(n);
+        EXPECT_FALSE(deleteWorked);
     }
     EXPECT_EQ(set.getNumElements(), 2);
     EXPECT_EQ(set.getMaxValue(), MAX_VALUE);
@@ -122,8 +131,13 @@ TEST(SparseSetTest, DeleteTest) {
     EXPECT_EQ(set.searchValue(INSERT_NUMS[2]), INSERT_NUMS[2]);
     EXPECT_EQ(set.searchValue(INSERT_NUMS[3]), INSERT_NUMS[3]);
 
+    for (int n : DELETE_NUMS_INVALID) {
+        bool deleteWorked = set.deleteValue(n);
+        EXPECT_FALSE(deleteWorked);
+    }
     for (int n : DELETE_NUMS2) {
-        set.deleteValue(n);
+        bool deleteWorked = set.deleteValue(n);
+        EXPECT_TRUE(deleteWorked);
     }
     EXPECT_EQ(set.getNumElements(), 0);
     set.print();

@@ -18,15 +18,24 @@ public:
 
     ComponentArray(int maxEntities) : sparseSet(maxEntities) {}
 
+    bool contains(int entityId) const {
+        return sparseSet.searchIndex(entityId) != -1;
+    }
+
     T& getComponent(int entityId) {
         int index = sparseSet.searchIndex(entityId);
-        assert(index != -1);
+        assert(index != -1 && "Entity does not have component");
         return components[index];
     }
 
     void addComponent(int entityId, T component) {
-        sparseSet.insertValue(entityId);
-        components.push_back(std::move(component));
+        if (sparseSet.insertValue(entityId)) {
+            components.push_back(std::move(component));
+        }
+    }
+
+    void deleteComponent(int entityId) {
+
     }
 
     std::vector<T> getComponentsVector() {

@@ -11,6 +11,8 @@ private:
 public:
     SystemRenderer(SDL_Renderer* renderer, TextureManager* textureManager);
     void render(Scene& scene) const;
+    [[nodiscard]] SDL_Renderer* getRenderer() const;
+    [[nodiscard]] TextureManager* getTextureManager() const;
 };
 
 
