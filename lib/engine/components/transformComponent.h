@@ -3,7 +3,8 @@
 
 struct TransformComponent
 {
-    float x, y;
+    float x = 0.f;
+    float y = 0.f;
 };
 
 #endif //WAVESURVIVALPROTOTYPE_TRANSFORMCOMPONENT_H

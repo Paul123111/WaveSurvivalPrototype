@@ -1,13 +1,13 @@
 #ifndef WAVESURVIVALPROTOTYPE_SPRITECOMPONENT_H
 #define WAVESURVIVALPROTOTYPE_SPRITECOMPONENT_H
 
-#include "systemResources.h"
-#include "SDL3/SDL_render.h"
+// TODO textureRect field
 
 struct SpriteComponent
 {
     int textureId = 0;
-    int width, height = 0;
+    int width = 0;
+    int height = 0;
 };
 
 #endif //WAVESURVIVALPROTOTYPE_SPRITECOMPONENT_H

@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../sparseSet.h"
+#include <sparseSet.h>
 
 TEST(SparseSetTest, ConstructorTest) {
     auto set = SparseSet(32);
