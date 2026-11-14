@@ -66,6 +66,10 @@ namespace
         componentArray.getComponent(MAX_ENTITIES).testValue = -1;
         EXPECT_EQ(componentArray.getComponent(MAX_ENTITIES).testValue, -1);
         EXPECT_EQ(componentArray.getComponent(5).testValue, 2);
+
+        // overwrite component - does not currently do anything
+        componentArray.addComponent(0, component2);
+        EXPECT_EQ(componentArray.getComponent(0).testValue, component1.testValue);
     }
 
     TEST(ComponentArrayTest, ContainsTest) {

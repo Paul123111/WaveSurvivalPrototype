@@ -1,20 +1,20 @@
 #ifndef WAVESURVIVALPROTOTYPE_WORLD_H
 #define WAVESURVIVALPROTOTYPE_WORLD_H
 
-#include <ecs.h>
-#include "systemResources.h"
-#include "components/spriteComponent.h"
-#include "components/transformComponent.h"
+#include <functional>
+#include "entityManager.h"
 
-class Scene
+class Engine; // forward declaration
+
+struct Scene
 {
-private:
-    friend class SystemRenderer;
-    const int MAX_ENTITIES = 32;
-    ComponentArray<TransformComponent> m_transforms = ComponentArray<TransformComponent>(MAX_ENTITIES);
-    ComponentArray<SpriteComponent> m_sprites = ComponentArray<SpriteComponent>(MAX_ENTITIES);
-public:
-    virtual void initScene(TextureManager& textureManager); // will eventually support multiple scenes - just one for now
+    static constexpr int MAX_ENTITIES = 32;
+    EntityManager ents = EntityManager(MAX_ENTITIES);
+    std::function<void(Scene&, Engine&)> init;
+    // std::function<void()> input;
+    // std::function<void()> update;
+    std::function<void(Scene&, Engine&)> render;
+    // std::function<void()> exit;
 };
 
 #endif //WAVESURVIVALPROTOTYPE_WORLD_H

@@ -9,9 +9,9 @@ SystemRenderer::SystemRenderer(SDL_Renderer* renderer, TextureManager* textureMa
 void SystemRenderer::render(Scene& scene) const {
     SDL_SetRenderDrawColor(m_renderer, 0xFF, 0xFF, 0xFF, 0xFF);
     SDL_RenderClear(m_renderer);
-    for (int id : scene.m_sprites.sparseSet.getDenseSet()) {
-        auto& transform = scene.m_transforms.getComponent(id);
-        auto& sprite = scene.m_sprites.getComponent(id);
+    for (int id : scene.ents.sprites.sparseSet.getDenseSet()) {
+        auto& transform = scene.ents.transforms.getComponent(id);
+        auto& sprite = scene.ents.sprites.getComponent(id);
 
         SDL_FRect dstRect {
             transform.x,

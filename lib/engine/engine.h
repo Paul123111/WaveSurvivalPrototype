@@ -22,17 +22,21 @@ private:
 
 public:
     // engine starting
-    void start();
+    void start(Scene scene);
     void run();
     void close();
 
     // game loop
     void input();
-    void update();
-    void render();
+    // void update();
+    // void render();
 
     // scene functions
-    void loadScene();
+    void loadScene(const Scene& scene);
+
+    // getters
+    SystemRenderer& getSystemRenderer();
+    TextureManager& getTextureManager();
 };
 
 

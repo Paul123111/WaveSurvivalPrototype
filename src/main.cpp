@@ -2,12 +2,14 @@
 #include <SDL3/SDL_main.h>
 #include <engine.h>
 
+#include "scene/testScene.h"
+
 int main(int argc, char *argv[]) {
     // Create game engine
     Engine engine;
 
     // Setup and run game engine
-    engine.start();
+    engine.start(SceneList::makeTestScene());
     engine.run();
 
     // End program
