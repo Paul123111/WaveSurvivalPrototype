@@ -35,7 +35,10 @@ public:
     }
 
     void deleteComponent(int entityId) {
-
+        int index = sparseSet.searchIndex(entityId);
+        if (sparseSet.deleteValue(entityId)) {
+            components.erase(components.begin() + index);
+        }
     }
 
     std::vector<T> getComponentsVector() {

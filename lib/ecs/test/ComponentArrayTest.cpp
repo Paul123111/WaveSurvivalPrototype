@@ -113,6 +113,8 @@ namespace
         componentArray.deleteComponent(-1);
         componentArray.deleteComponent(MAX_ENTITIES+1);
         componentArray.deleteComponent(3);
+        EXPECT_TRUE(componentArray.contains(5));
+        EXPECT_TRUE(componentArray.contains(1));
     }
 
 }
