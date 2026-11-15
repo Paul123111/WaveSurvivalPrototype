@@ -15,8 +15,7 @@ void Engine::start(Scene scene) {
 
 void Engine::run() {
     while (!m_systemInput.keyPressed[Quit]) {
-        input();
-        // m_currentScene.input();
+        m_currentScene.input(m_currentScene, *this);
         // m_currentScene.update();
         m_currentScene.render(m_currentScene, *this);
     }
@@ -32,14 +31,14 @@ void Engine::loadScene(const Scene& scene) {
     m_currentScene.init(m_currentScene, *this);
 }
 
-void Engine::input() {
-    m_systemInput.input();
-}
-
 SystemRenderer& Engine::getSystemRenderer() {
     return m_systemRenderer;
 }
 
 TextureManager& Engine::getTextureManager() {
     return m_textureManager;
+}
+
+SystemInput& Engine::getSystemInput() {
+    return m_systemInput;
 }

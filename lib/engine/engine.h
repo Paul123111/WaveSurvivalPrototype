@@ -27,18 +27,13 @@ public:
     void run();
     void close();
 
-    // game loop
-    // TODO systemInput class
-    void input();
-    // void update();
-    // void render();
-
     // scene functions
     void loadScene(const Scene& scene);
 
     // getters
     SystemRenderer& getSystemRenderer();
     TextureManager& getTextureManager();
+    SystemInput& getSystemInput();
 };
 
 

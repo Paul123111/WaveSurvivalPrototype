@@ -18,6 +18,11 @@ Scene SceneList::makeTestScene() {
         scene.ents.sprites.addComponent(entityId3, {.textureId = myTextureId2, .width = myTexture2->w, .height = myTexture2->h});
     };
 
+    s.input = [](Scene& scene, Engine& engine) {
+        auto& systemInput = engine.getSystemInput();
+        systemInput.input();
+    };
+
     s.render = [](Scene& scene, Engine& engine) {
         auto& renderSystem = engine.getSystemRenderer();
         renderSystem.render(scene);
