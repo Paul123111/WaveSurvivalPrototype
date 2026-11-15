@@ -14,7 +14,7 @@ void Engine::start(Scene scene) {
 }
 
 void Engine::run() {
-    while (!m_quit) {
+    while (!m_systemInput.keyPressed[Quit]) {
         input();
         // m_currentScene.input();
         // m_currentScene.update();
@@ -33,11 +33,7 @@ void Engine::loadScene(const Scene& scene) {
 }
 
 void Engine::input() {
-    while( SDL_PollEvent( &m_event ) != 0 ) {
-        if( m_event.type == SDL_EVENT_QUIT ) {
-            m_quit = true;
-        }
-    }
+    m_systemInput.input();
 }
 
 SystemRenderer& Engine::getSystemRenderer() {
