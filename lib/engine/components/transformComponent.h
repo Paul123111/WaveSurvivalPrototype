@@ -1,7 +1,7 @@
 #ifndef WAVESURVIVALPROTOTYPE_TRANSFORMCOMPONENT_H
 #define WAVESURVIVALPROTOTYPE_TRANSFORMCOMPONENT_H
 
-struct TransformComponent
+struct Transform
 {
     float x = 0.f;
     float y = 0.f;

@@ -9,14 +9,14 @@
 #include <vector>
 
 template <typename T>
-class ComponentArray
+class ComponentVector
 {
 private:
     std::vector<T> components;
 public:
     SparseSet sparseSet;
 
-    ComponentArray(int maxEntities) : sparseSet(maxEntities) {}
+    ComponentVector(int maxEntities) : sparseSet(maxEntities) {}
 
     bool contains(int entityId) const {
         return sparseSet.searchIndex(entityId) != -1;

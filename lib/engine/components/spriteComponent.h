@@ -3,7 +3,7 @@
 
 // TODO textureRect field
 
-struct SpriteComponent
+struct Sprite
 {
     int textureId = 0;
     int width = 0;

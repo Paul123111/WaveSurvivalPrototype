@@ -9,7 +9,7 @@ int main(int argc, char *argv[]) {
     Engine engine;
 
     // Setup and run game engine
-    engine.start(SceneList::makeTestScene());
+    engine.start();
     engine.run();
 
     // End program

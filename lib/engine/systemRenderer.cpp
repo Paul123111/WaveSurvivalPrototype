@@ -1,4 +1,7 @@
 #include "systemRenderer.h"
+
+#include "components/spriteComponent.h"
+#include "components/transformComponent.h"
 #include "SDL3/SDL_log.h"
 
 SystemRenderer::SystemRenderer(SDL_Renderer* renderer, TextureManager* textureManager) {
@@ -6,22 +9,26 @@ SystemRenderer::SystemRenderer(SDL_Renderer* renderer, TextureManager* textureMa
     m_textureManager = textureManager;
 }
 
-void SystemRenderer::render(Scene& scene) const {
+void SystemRenderer::render(World& world) const {
     SDL_SetRenderDrawColor(m_renderer, 0xFF, 0xFF, 0xFF, 0xFF);
+    auto transforms = world.getComponentVector<Transform>();
+    auto sprites = world.getComponentVector<Sprite>();
     SDL_RenderClear(m_renderer);
-    for (int id : scene.ents.sprites.sparseSet.getDenseSet()) {
-        auto& transform = scene.ents.transforms.getComponent(id);
-        auto& sprite = scene.ents.sprites.getComponent(id);
+    if (sprites != nullptr) {
+        for (int id : sprites->sparseSet.getDenseSet()) {
+            auto& transform = transforms->getComponent(id);
+            auto& sprite = sprites->getComponent(id);
 
-        SDL_FRect dstRect {
-            transform.x,
-            transform.y,
-            static_cast<float>(sprite.width),
-            static_cast<float>(sprite.height)
-        };
+            SDL_FRect dstRect {
+                transform.x,
+                transform.y,
+                static_cast<float>(sprite.width),
+                static_cast<float>(sprite.height)
+            };
 
-        if (!SDL_RenderTexture(m_renderer, m_textureManager->getTexture(sprite.textureId), nullptr, &dstRect)) {
-            SDL_Log("RenderTexture failed: %s", SDL_GetError());
+            if (!SDL_RenderTexture(m_renderer, m_textureManager->getTexture(sprite.textureId), nullptr, &dstRect)) {
+                SDL_Log("RenderTexture failed: %s", SDL_GetError());
+            }
         }
     }
     SDL_RenderPresent(m_renderer);

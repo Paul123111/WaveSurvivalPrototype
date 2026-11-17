@@ -4,36 +4,26 @@
 #include <functional>
 #include <memory>
 #include <SDL3/SDL.h>
-#include "scene.h"
 #include "systemInput.h"
 #include "systemRenderer.h"
-#include "systemResources.h"
+#include "world.h"
 
 class Engine
 {
 private:
     SDL_Window* m_window = nullptr;
     std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>> m_renderer;
-    SDL_Event m_event;
+    SDL_Event m_event = SDL_Event();
 
-    Scene m_currentScene;
-    SystemRenderer m_systemRenderer = SystemRenderer(nullptr, nullptr);
     TextureManager m_textureManager = TextureManager(nullptr);
-    SystemInput m_systemInput = SystemInput(m_event);
-
+    SystemRenderer m_renderSystem = SystemRenderer(nullptr, nullptr);
+    SystemInput m_inputSystem = SystemInput(m_event);
+    World world;
 public:
-    // engine starting
-    void start(Scene scene);
+    Engine() {}
+    void start();
     void run();
     void close();
-
-    // scene functions
-    void loadScene(const Scene& scene);
-
-    // getters
-    SystemRenderer& getSystemRenderer();
-    TextureManager& getTextureManager();
-    SystemInput& getSystemInput();
 };
 
 

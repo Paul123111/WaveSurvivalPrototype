@@ -10,7 +10,7 @@ namespace
 
     TEST(ComponentArrayTest, ConstructorTest) {
         constexpr int MAX_ENTITIES = 10;
-        auto componentArray = ComponentArray<TestComponent>(MAX_ENTITIES);
+        auto componentArray = ComponentVector<TestComponent>(MAX_ENTITIES);
         EXPECT_EQ(componentArray.sparseSet.getMaxValue(), MAX_ENTITIES);
     }
 
@@ -20,7 +20,7 @@ namespace
         auto component3 = TestComponent({2});
 
         constexpr int MAX_ENTITIES = 10;
-        auto componentArray = ComponentArray<TestComponent>(MAX_ENTITIES);
+        auto componentArray = ComponentVector<TestComponent>(MAX_ENTITIES);
 
         // valid
         componentArray.addComponent(0, component1);
@@ -50,7 +50,7 @@ namespace
         auto component3 = TestComponent({2});
 
         constexpr int MAX_ENTITIES = 10;
-        auto componentArray = ComponentArray<TestComponent>(MAX_ENTITIES);
+        auto componentArray = ComponentVector<TestComponent>(MAX_ENTITIES);
         componentArray.addComponent(0, component1);
         componentArray.addComponent(MAX_ENTITIES, component2);
         componentArray.addComponent(5, component2);
@@ -78,7 +78,7 @@ namespace
         auto component3 = TestComponent({2});
 
         constexpr int MAX_ENTITIES = 5;
-        auto componentArray = ComponentArray<TestComponent>(MAX_ENTITIES);
+        auto componentArray = ComponentVector<TestComponent>(MAX_ENTITIES);
 
         EXPECT_FALSE(componentArray.contains(0));
         EXPECT_FALSE(componentArray.contains(MAX_ENTITIES));
@@ -97,7 +97,7 @@ namespace
         auto component3 = TestComponent({2});
 
         constexpr int MAX_ENTITIES = 10;
-        auto componentArray = ComponentArray<TestComponent>(MAX_ENTITIES);
+        auto componentArray = ComponentVector<TestComponent>(MAX_ENTITIES);
 
         // check delete in empty array does not cause error
         componentArray.deleteComponent(0);
