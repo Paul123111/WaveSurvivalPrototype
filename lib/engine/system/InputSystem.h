@@ -1,7 +1,7 @@
 #ifndef WAVESURVIVALPROTOTYPE_SYSTEMINPUT_H
 #define WAVESURVIVALPROTOTYPE_SYSTEMINPUT_H
-#include <array>
 
+#include <array>
 #include "SDL3/SDL_events.h"
 
 enum Key
@@ -11,14 +11,14 @@ enum Key
     KeyCount
 };
 
-class SystemInput
+class InputSystem
 {
 private:
     SDL_Event& m_event;
     std::array<bool, KeyCount> m_keyPressed{};
 public:
     const std::array<bool, KeyCount>& keyPressed = m_keyPressed;
-    SystemInput(SDL_Event& event);
+    InputSystem(SDL_Event& event);
     void input();
 };
 

@@ -1,15 +1,14 @@
-#include "systemRenderer.h"
-
-#include "components/spriteComponent.h"
-#include "components/transformComponent.h"
+#include "RenderSystem.h"
+#include "../component/spriteComponent.h"
+#include "../component/transformComponent.h"
 #include "SDL3/SDL_log.h"
 
-SystemRenderer::SystemRenderer(SDL_Renderer* renderer, TextureManager* textureManager) {
+RenderSystem::RenderSystem(SDL_Renderer* renderer, TextureManager* textureManager) {
     m_renderer = renderer;
     m_textureManager = textureManager;
 }
 
-void SystemRenderer::render(World& world) const {
+void RenderSystem::render(World& world) const {
     SDL_SetRenderDrawColor(m_renderer, 0xFF, 0xFF, 0xFF, 0xFF);
     auto transforms = world.getComponentVector<Transform>();
     auto sprites = world.getComponentVector<Sprite>();
@@ -34,10 +33,10 @@ void SystemRenderer::render(World& world) const {
     SDL_RenderPresent(m_renderer);
 }
 
-SDL_Renderer* SystemRenderer::getRenderer() const {
+SDL_Renderer* RenderSystem::getRenderer() const {
     return m_renderer;
 }
 
-TextureManager* SystemRenderer::getTextureManager() const {
+TextureManager* RenderSystem::getTextureManager() const {
     return m_textureManager;
 }

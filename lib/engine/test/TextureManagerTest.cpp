@@ -1,7 +1,7 @@
 #include <functional>
 #include <memory>
 #include <gtest/gtest.h>
-#include <systemResources.h>
+#include <resourceManagers.h>
 
 TEST(TextureManagerTest, LoadTextureTest) {
     auto window = SDL_CreateWindow("TestWindow", 800, 480, 0);

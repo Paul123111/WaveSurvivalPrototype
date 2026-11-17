@@ -1,8 +1,8 @@
 #include "engine.h"
 #include <SDL3/SDL.h>
 
-#include "components/spriteComponent.h"
-#include "components/transformComponent.h"
+#include "component/spriteComponent.h"
+#include "component/transformComponent.h"
 
 void Engine::start() {
     SDL_Init(SDL_INIT_VIDEO);
@@ -12,7 +12,7 @@ void Engine::start() {
             SDL_DestroyRenderer
     );
     m_textureManager = TextureManager(m_renderer.get());
-    m_renderSystem = SystemRenderer(m_renderer.get(), &m_textureManager);
+    m_renderSystem = RenderSystem(m_renderer.get(), &m_textureManager);
 
     world.emplace<Transform>(0, 100.f, 150.f);
     int textureId = m_textureManager.loadTextureFromFile("PrototypeTiles.png");

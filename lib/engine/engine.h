@@ -4,8 +4,8 @@
 #include <functional>
 #include <memory>
 #include <SDL3/SDL.h>
-#include "systemInput.h"
-#include "systemRenderer.h"
+#include "system/InputSystem.h"
+#include "system/RenderSystem.h"
 #include "world.h"
 
 class Engine
@@ -16,8 +16,8 @@ private:
     SDL_Event m_event = SDL_Event();
 
     TextureManager m_textureManager = TextureManager(nullptr);
-    SystemRenderer m_renderSystem = SystemRenderer(nullptr, nullptr);
-    SystemInput m_inputSystem = SystemInput(m_event);
+    RenderSystem m_renderSystem = RenderSystem(nullptr, nullptr);
+    InputSystem m_inputSystem = InputSystem(m_event);
     World world;
 public:
     Engine() {}
