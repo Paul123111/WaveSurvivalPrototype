@@ -9,13 +9,11 @@ class RenderSystem
 {
 private:
     SDL_Renderer* m_renderer;
-    TextureManager* m_textureManager;
 public:
-    RenderSystem(SDL_Renderer* renderer, TextureManager* textureManager);
-    void render(World& world) const;
+    RenderSystem(SDL_Renderer* renderer);
+    void render(World& world, const TextureManager& textureManager) const;
 
     [[nodiscard]] SDL_Renderer* getRenderer() const;
-    [[nodiscard]] TextureManager* getTextureManager() const;
 };
 
 #endif //WAVESURVIVALPROTOTYPE_SYSTEMRENDERER_H

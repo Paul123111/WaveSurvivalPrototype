@@ -9,11 +9,7 @@
 
 #include "ecs.h"
 
-// TODO allow new componentVectors to be made without having to know them
-// i will leave it for today i might go back to the original commit
-// but what i should be using is a type index with a void* pointer
-// so i can safely static cast new ComponentVectors to the pools
-// and this means i can then put components in game logic
+// TODO later on i may need a persistent set that stays even when changing scenes
 
 class World
 {
@@ -41,7 +37,6 @@ public:
         }
         return static_cast<ComponentVector<T>*>(pools[typeid(T)]);
     }
-
 };
 
 

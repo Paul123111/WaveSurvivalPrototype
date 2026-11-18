@@ -3,12 +3,11 @@
 #include "../component/transformComponent.h"
 #include "SDL3/SDL_log.h"
 
-RenderSystem::RenderSystem(SDL_Renderer* renderer, TextureManager* textureManager) {
+RenderSystem::RenderSystem(SDL_Renderer* renderer) {
     m_renderer = renderer;
-    m_textureManager = textureManager;
 }
 
-void RenderSystem::render(World& world) const {
+void RenderSystem::render(World& world, const TextureManager& textureManager) const {
     SDL_SetRenderDrawColor(m_renderer, 0xFF, 0xFF, 0xFF, 0xFF);
     auto transforms = world.getComponentVector<Transform>();
     auto sprites = world.getComponentVector<Sprite>();
@@ -25,7 +24,7 @@ void RenderSystem::render(World& world) const {
                 static_cast<float>(sprite.height)
             };
 
-            if (!SDL_RenderTexture(m_renderer, m_textureManager->getTexture(sprite.textureId), nullptr, &dstRect)) {
+            if (!SDL_RenderTexture(m_renderer, textureManager.getTexture(sprite.textureId), nullptr, &dstRect)) {
                 SDL_Log("RenderTexture failed: %s", SDL_GetError());
             }
         }
@@ -35,8 +34,4 @@ void RenderSystem::render(World& world) const {
 
 SDL_Renderer* RenderSystem::getRenderer() const {
     return m_renderer;
-}
-
-TextureManager* RenderSystem::getTextureManager() const {
-    return m_textureManager;
 }

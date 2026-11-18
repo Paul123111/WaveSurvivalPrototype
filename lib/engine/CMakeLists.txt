@@ -8,8 +8,8 @@ add_library(lib_engine STATIC engine.cpp engine.h
         component/transformComponent.h
         system/InputSystem.cpp
         system/InputSystem.h
-        world.cpp
         world.h
+        entityManager.h
 )
 target_include_directories(lib_engine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_compile_features(lib_engine PUBLIC cxx_std_17)

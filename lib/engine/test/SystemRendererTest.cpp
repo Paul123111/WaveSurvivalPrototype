@@ -11,8 +11,7 @@ TEST(SystemRendererTest, ConstructorTest) {
             SDL_DestroyRenderer
     );
     auto textureManager = TextureManager(renderer.get());
-    auto systemRenderer = RenderSystem(renderer.get(), &textureManager);
+    auto systemRenderer = RenderSystem(renderer.get());
 
     EXPECT_EQ(systemRenderer.getRenderer(), renderer.get());
-    EXPECT_EQ(systemRenderer.getTextureManager(), &textureManager);
 }
