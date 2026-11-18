@@ -2,6 +2,7 @@
 #define WAVESURVIVALPROTOTYPE_SCENELIST_H
 
 #include <entityManager.h>
+#include <systemManager.h>
 
 struct SceneList
 {

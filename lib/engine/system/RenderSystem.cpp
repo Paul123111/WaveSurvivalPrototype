@@ -1,6 +1,6 @@
 #include "RenderSystem.h"
-#include "../component/spriteComponent.h"
-#include "../component/transformComponent.h"
+#include "../component/sprite.h"
+#include "../component/transform.h"
 #include "SDL3/SDL_log.h"
 
 RenderSystem::RenderSystem(SDL_Renderer* renderer) {

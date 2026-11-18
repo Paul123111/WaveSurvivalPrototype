@@ -6,6 +6,7 @@
 #include <SDL3/SDL.h>
 
 #include "entityManager.h"
+#include "systemManager.h"
 #include "system/InputSystem.h"
 #include "system/RenderSystem.h"
 #include "world.h"
@@ -17,11 +18,9 @@ private:
     std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>> m_renderer;
     SDL_Event m_event = SDL_Event();
 
-    TextureManager m_textureManager = TextureManager(nullptr);
-    RenderSystem m_renderSystem = RenderSystem(nullptr);
-    InputSystem m_inputSystem = InputSystem(m_event);
     World m_world;
     EntityManager m_entityManager;
+    SystemManager m_systems;
 public:
     void start(const std::function<void(EntityManager&, TextureManager&, World&)>& createScene);
     void run();

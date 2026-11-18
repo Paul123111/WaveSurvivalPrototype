@@ -1,8 +1,8 @@
 #include "engine.h"
 #include <SDL3/SDL.h>
 
-#include "component/spriteComponent.h"
-#include "component/transformComponent.h"
+#include "component/sprite.h"
+#include "component/transform.h"
 
 void Engine::start(const std::function<void(EntityManager&, TextureManager&, World&)>& createScene) {
     SDL_Init(SDL_INIT_VIDEO);
@@ -11,15 +11,19 @@ void Engine::start(const std::function<void(EntityManager&, TextureManager&, Wor
             SDL_CreateRenderer(m_window, NULL),
             SDL_DestroyRenderer
     );
-    m_textureManager = TextureManager(m_renderer.get());
-    m_renderSystem = RenderSystem(m_renderer.get());
+    m_systems.addSystem<TextureManager>(m_renderer.get());
+    m_systems.addSystem<RenderSystem>(m_renderer.get());
+    m_systems.addSystem<InputSystem>(m_event);
     loadScene(createScene);
 }
 
 void Engine::run() {
-    while (!m_inputSystem.keyPressed[Quit]) {
-        m_inputSystem.input();
-        m_renderSystem.render(m_world, m_textureManager);
+    auto* inputSystem = m_systems.getSystem<InputSystem>();
+    auto* renderSystem = m_systems.getSystem<RenderSystem>();
+    auto* textureSystem = m_systems.getSystem<TextureManager>();
+    while (!inputSystem->keyPressed[Quit]) {
+        inputSystem->input();
+        renderSystem->render(m_world, *textureSystem);
     }
 }
 
@@ -28,5 +32,6 @@ void Engine::close() {
 }
 
 void Engine::loadScene(const std::function<void(EntityManager&, TextureManager&, World&)>& createScene) {
-    createScene(m_entityManager, m_textureManager, m_world);
+    auto* textureSystem = m_systems.getSystem<TextureManager>();
+    createScene(m_entityManager, *textureSystem, m_world);
 }

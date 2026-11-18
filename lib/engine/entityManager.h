@@ -5,8 +5,8 @@
 
 #include "resourceManagers.h"
 #include "world.h"
-#include "component/spriteComponent.h"
-#include "component/transformComponent.h"
+#include "component/sprite.h"
+#include "component/transform.h"
 
 class EntityManager
 {
