@@ -2,14 +2,21 @@
 #include <SDL3/SDL_main.h>
 #include <engine.h>
 
-#include "scene/sceneList.h"
-
 int main(int argc, char *argv[]) {
     // Create game engine
     Engine engine;
 
+    SceneContext testScene = SceneContext{
+        {"PrototypeTiles.png", "02-potion.png"},
+        {
+        {100.f, 100.f, "PrototypeTiles.png"},
+        {-64.f, 64.f, "PrototypeTiles.png"},
+        {200.f, 250.f, "02-potion.png"}
+        }
+    };
+
     // Setup and run game engine
-    engine.start(SceneList::createTestScene);
+    engine.start(testScene);
     engine.run();
 
     // End program

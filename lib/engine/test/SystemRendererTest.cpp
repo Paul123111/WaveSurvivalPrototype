@@ -1,7 +1,7 @@
 #include <functional>
 #include <memory>
 #include <gtest/gtest.h>
-#include <textureSystem.h>
+#include <../resource/textureManager.h>
 #include <system/renderSystem.h>
 
 TEST(SystemRendererTest, ConstructorTest) {
@@ -10,8 +10,5 @@ TEST(SystemRendererTest, ConstructorTest) {
             SDL_CreateRenderer(window, NULL),
             SDL_DestroyRenderer
     );
-    auto textureManager = TextureManager(renderer.get());
-    auto systemRenderer = RenderSystem(renderer.get());
-
-    EXPECT_EQ(systemRenderer.getRenderer(), renderer.get());
+    RenderSystem systemRenderer;
 }

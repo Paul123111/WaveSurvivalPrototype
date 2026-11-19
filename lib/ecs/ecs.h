@@ -2,8 +2,6 @@
 #define WAVESURVIVALPROTOTYPE_ECS_H
 
 #include <cassert>
-#include <iostream>
-#include <ostream>
 #include <sparseSet.h>
 #include <utility>
 #include <vector>

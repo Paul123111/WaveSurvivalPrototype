@@ -45,8 +45,6 @@ endif()
 # src code
 add_executable(WaveSurvivalPrototype
         src/main.cpp
-        src/scene/testScene.cpp
-        src/scene/sceneList.h
 )
 target_link_libraries(WaveSurvivalPrototype PRIVATE SDL3-shared lib_engine)
 

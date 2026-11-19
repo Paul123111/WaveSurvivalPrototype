@@ -1,16 +1,12 @@
-#include "textureSystem.h"
+#include "textureManager.h"
 #include <algorithm>
 #include <iostream>
 #include <ostream>
 
 #include "SDL3_image/SDL_image.h"
 
-TextureManager::TextureManager(SDL_Renderer* renderer) {
-    m_renderer = renderer;
-}
-
-int TextureManager::loadTextureFromFile(const std::string& filePath) {
-    int idExists = getTextureId(filePath);
+int TextureManager::load(SDL_Renderer* renderer, const std::string& filePath) {
+    int idExists = getId(filePath);
     if (idExists != -1) {
         return idExists;
     }
@@ -19,7 +15,7 @@ int TextureManager::loadTextureFromFile(const std::string& filePath) {
     if (!surface) {
         SDL_Log("IMG_Load failed: %s", SDL_GetError());
     }
-    SDL_Texture* texture = SDL_CreateTextureFromSurface(m_renderer, surface);
+    SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
     if (texture == nullptr) {
         SDL_Log( "Unable to create texture from loaded pixels! SDL error: %s\n", SDL_GetError() );
     }
@@ -30,7 +26,7 @@ int TextureManager::loadTextureFromFile(const std::string& filePath) {
     return static_cast<int>(m_textures.size()-1);
 }
 
-int TextureManager::getTextureId(const std::string& filePath) {
+int TextureManager::getId(const std::string& filePath) {
     auto textureExists = std::find(m_pathNames.begin(), m_pathNames.end(), filePath);
     if (textureExists != m_pathNames.end()) {
         return static_cast<int>(textureExists - m_pathNames.begin());
@@ -38,7 +34,7 @@ int TextureManager::getTextureId(const std::string& filePath) {
     return -1;
 }
 
-SDL_Texture* TextureManager::getTexture(const int textureId) const {
+SDL_Texture* TextureManager::get(const int textureId) const {
     if (textureId < m_textures.size() && textureId >= 0) {
         return m_textures[textureId];
     }

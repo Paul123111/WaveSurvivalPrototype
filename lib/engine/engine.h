@@ -5,11 +5,10 @@
 #include <memory>
 #include <SDL3/SDL.h>
 
-#include "entityManager.h"
-#include "systemManager.h"
+#include "world/scene.h"
 #include "system/InputSystem.h"
 #include "system/RenderSystem.h"
-#include "world.h"
+#include "world/world.h"
 
 class Engine
 {
@@ -22,12 +21,13 @@ private:
     std::array<bool, KeyCount> m_keyPressed{};
     InputSystem inputSystem; // this should become a function
 
+    SceneContext m_sceneContext;
     World m_world;
 public:
-    void start(const std::function<void(World&)>& createScene);
+    void start(SceneContext& scene);
     void run();
     void close();
-    void loadScene(const std::function<void(World&)>& createScene);
+    void loadScene(SceneContext& scene);
 };
 
 #endif //WAVESURVIVALPROTOTYPE_ENGINE_H

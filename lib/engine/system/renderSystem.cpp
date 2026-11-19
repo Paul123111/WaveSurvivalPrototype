@@ -12,7 +12,7 @@ void RenderSystem::render(World& world, const TextureManager& textureManager, SD
         for (int id : sprites->sparseSet.getDenseSet()) {
             auto& transform = transforms->getComponent(id);
             auto& sprite = sprites->getComponent(id);
-            auto* texture = textureManager.getTexture(sprite.textureId);
+            auto* texture = textureManager.get(sprite.textureId);
 
             SDL_FRect dstRect {
                 transform.x,
