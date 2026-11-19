@@ -1,5 +1,8 @@
-#include "resourceManagers.h"
+#include "textureSystem.h"
 #include <algorithm>
+#include <iostream>
+#include <ostream>
+
 #include "SDL3_image/SDL_image.h"
 
 TextureManager::TextureManager(SDL_Renderer* renderer) {
@@ -39,5 +42,6 @@ SDL_Texture* TextureManager::getTexture(const int textureId) const {
     if (textureId < m_textures.size() && textureId >= 0) {
         return m_textures[textureId];
     }
+    std::cout << "Texture " << textureId << " not found" << std::endl;
     return nullptr;
 }

@@ -14,12 +14,8 @@ enum Key
 class InputSystem
 {
 private:
-    SDL_Event& m_event;
-    std::array<bool, KeyCount> m_keyPressed{};
 public:
-    const std::array<bool, KeyCount>& keyPressed = m_keyPressed;
-    InputSystem(SDL_Event& event);
-    void input();
+    void input(SDL_Event& event, std::array<bool, KeyCount>& keyPressed);
 };
 
 

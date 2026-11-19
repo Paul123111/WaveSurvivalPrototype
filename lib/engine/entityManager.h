@@ -2,35 +2,39 @@
 #define WAVESURVIVALPROTOTYPE_SCENE_H
 
 #include <functional>
-
-#include "resourceManagers.h"
-#include "world.h"
-#include "component/sprite.h"
-#include "component/transform.h"
+#include <typeindex>
+#include "ecs.h"
 
 class EntityManager
 {
 private:
     int m_nextId = 0;
+    std::unordered_map<std::type_index, void*> pools;
+    const int MAX_ENTITIES = 32;
 public:
-    // almost everything will have a transform and sprite anyway, so this is a function to create it quickly
-    int createEntityWithSprite(TextureManager& manager, World& world,  float x, float y, const std::string& filePath) {
-        world.emplace<Transform>(m_nextId, x, y);
-        int textureId = manager.loadTextureFromFile(filePath);
-        auto* texture = manager.getTexture(textureId);
-        world.emplace<Sprite>(m_nextId, textureId, texture->w, texture->h);
-        return m_nextId++;
+    template <typename T, typename... Args>
+    T& add(int entityId, Args&&... args) {
+        if (pools.find(typeid(T)) == pools.end()) {
+            pools[typeid(T)] = new ComponentVector<T>(MAX_ENTITIES);
+        }
+        T component = T{std::forward<Args>(args)...};
+        auto* vec = getAll<T>();
+        vec->addComponent(entityId, component);
+        return vec->getComponent(entityId);
+    }
+
+    template <typename T>
+    ComponentVector<T>* getAll() {
+        if (pools.find(typeid(T)) == pools.end()) {
+            return nullptr;
+        }
+        return static_cast<ComponentVector<T>*>(pools[typeid(T)]);
     }
 
     template <typename T, typename... Args>
-    int createEntity(World& world, Args&&... args) {
-        world.emplace<T>(m_nextId, std::forward<Args>(args)...);
+    int addEntity(Args&&... args) {
+        add<T>(m_nextId, std::forward<Args>(args)...);
         return m_nextId++;
-    }
-
-    template <typename T, typename... Args>
-    T& addComponent(World& world, int entityId, Args&&... args) {
-        return world.emplace<T>(entityId, std::forward<Args>(args)...);
     }
 };
 

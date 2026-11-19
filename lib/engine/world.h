@@ -1,41 +1,28 @@
 #ifndef WAVESURVIVALPROTOTYPE_WORLD_H
 #define WAVESURVIVALPROTOTYPE_WORLD_H
 
-#include <any>
-#include <memory>
-#include <typeindex>
-#include <unordered_map>
-#include <vector>
-
-#include "ecs.h"
+#include "entityManager.h"
+#include "systemManager.h"
+#include "component/sprite.h"
+#include "component/transform.h"
+#include "textureSystem.h"
 
 // TODO later on i may need a persistent set that stays even when changing scenes
+// TODO (resources and component pool maps) + (systems vector) as part of world
+// TODO view method
 
-class World
+struct World
 {
-private:
-    std::unordered_map<std::type_index, void*> pools;
-    const int MAX_ENTITIES = 32;
-public:
-    World() = default;
+    SystemManager systems;
+    EntityManager entities;
+    TextureManager resources = TextureManager(nullptr);
 
-    template <typename T, typename... Args>
-    T& emplace(int entityId, Args&&... args) {
-        if (pools.find(typeid(T)) == pools.end()) {
-            pools[typeid(T)] = new ComponentVector<T>(MAX_ENTITIES);
-        }
-        T component = T{std::forward<Args>(args)...};
-        auto* vec = getComponentVector<T>();
-        vec->addComponent(entityId, component);
-        return vec->getComponent(entityId);
-    }
-
-    template <typename T>
-    ComponentVector<T>* getComponentVector() {
-        if (pools.find(typeid(T)) == pools.end()) {
-            return nullptr;
-        }
-        return static_cast<ComponentVector<T>*>(pools[typeid(T)]);
+    // almost everything will have a transform and sprite anyway, so this is a function to create it quickly
+    int createEntityWithSprite(float x, float y, const std::string& filePath) {
+        int entityId = entities.addEntity<Transform>(x, y);
+        int textureId = resources.loadTextureFromFile(filePath);
+        entities.add<Sprite>(entityId, textureId);
+        return entityId;
     }
 };
 

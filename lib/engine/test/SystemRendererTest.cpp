@@ -1,8 +1,8 @@
 #include <functional>
 #include <memory>
 #include <gtest/gtest.h>
-#include <resourceManagers.h>
-#include <system/RenderSystem.h>
+#include <textureSystem.h>
+#include <system/renderSystem.h>
 
 TEST(SystemRendererTest, ConstructorTest) {
     auto window = SDL_CreateWindow("TestWindow", 800, 480, 0);

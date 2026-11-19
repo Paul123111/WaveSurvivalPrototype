@@ -1,13 +1,13 @@
 #file(GLOB_RECURSE SOURCE_FILES *.cpp *.h)
 add_library(lib_engine STATIC engine.cpp engine.h
-        system/renderSystem.cpp
-        system/renderSystem.h
-        resourceManagers.cpp
-        resourceManagers.h
+        system/RenderSystem.cpp
+        system/RenderSystem.h
+        textureSystem.cpp
+        textureSystem.h
         component/sprite.h
         component/transform.h
-        system/inputSystem.cpp
-        system/inputSystem.h
+        system/InputSystem.cpp
+        system/InputSystem.h
         world.h
         entityManager.h
         systemManager.h

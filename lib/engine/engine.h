@@ -16,16 +16,18 @@ class Engine
 private:
     SDL_Window* m_window = nullptr;
     std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>> m_renderer;
+    RenderSystem renderSystem; // this should become a function
+
     SDL_Event m_event = SDL_Event();
+    std::array<bool, KeyCount> m_keyPressed{};
+    InputSystem inputSystem; // this should become a function
 
     World m_world;
-    EntityManager m_entityManager;
-    SystemManager m_systems;
 public:
-    void start(const std::function<void(EntityManager&, TextureManager&, World&)>& createScene);
+    void start(const std::function<void(World&)>& createScene);
     void run();
     void close();
-    void loadScene(const std::function<void(EntityManager&, TextureManager&, World&)>& createScene);
+    void loadScene(const std::function<void(World&)>& createScene);
 };
 
 #endif //WAVESURVIVALPROTOTYPE_ENGINE_H

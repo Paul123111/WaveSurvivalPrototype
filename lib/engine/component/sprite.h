@@ -6,8 +6,6 @@
 struct Sprite
 {
     int textureId = 0;
-    int width = 0;
-    int height = 0;
 };
 
 #endif //WAVESURVIVALPROTOTYPE_SPRITECOMPONENT_H
