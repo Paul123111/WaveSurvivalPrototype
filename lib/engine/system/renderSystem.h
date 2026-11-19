@@ -5,10 +5,9 @@
 #include "../world/world.h"
 #include "SDL3/SDL_render.h"
 
-class RenderSystem
+namespace RenderSystem
 {
-public:
-    void render(World& world, const TextureManager& textureManager, SDL_Renderer* renderer) const;
-};
+    void render(World& world, SDL_Renderer* renderer);
+}
 
 #endif //WAVESURVIVALPROTOTYPE_SYSTEMRENDERER_H

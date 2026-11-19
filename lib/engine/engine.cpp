@@ -1,11 +1,12 @@
 #include "engine.h"
 #include <SDL3/SDL.h>
+#include "system/RenderSystem.h"
 
 void Engine::start(SceneContext& scene) {
     SDL_Init(SDL_INIT_VIDEO);
     m_window = SDL_CreateWindow("WaveSurvivalPrototype", 800, 480, 0);
     m_renderer = std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>>(
-            SDL_CreateRenderer(m_window, NULL),
+            SDL_CreateRenderer(m_window, nullptr),
             SDL_DestroyRenderer
     );
     loadScene(scene);
@@ -13,8 +14,13 @@ void Engine::start(SceneContext& scene) {
 
 void Engine::run() {
     while (!m_keyPressed[Quit]) {
-        inputSystem.input(m_event, m_keyPressed);
-        renderSystem.render(m_world, m_world.textures, m_renderer.get());
+        while(SDL_PollEvent(&m_event) != 0) {
+            InputSystem::input(m_event, m_keyPressed);
+        }
+        for (auto& system : m_world.systems) {
+            system(m_world, m_keyPressed);
+        }
+        RenderSystem::render(m_world, m_renderer.get());
     }
 }
 
@@ -26,5 +32,6 @@ void Engine::loadScene(SceneContext& scene) {
     for (const std::string& pathName : scene.textures) {
         m_world.textures.load(m_renderer.get(), pathName);
     }
+    m_world.systems = scene.systems;
     m_world.load(scene);
 }

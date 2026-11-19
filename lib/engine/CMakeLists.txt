@@ -4,7 +4,6 @@ add_library(lib_engine STATIC
         world/world.h
         world/world.cpp
         world/entityManager.h
-        world/systemManager.h
         engine.cpp
         engine.h
         system/RenderSystem.cpp

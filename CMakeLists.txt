@@ -45,6 +45,9 @@ endif()
 # src code
 add_executable(WaveSurvivalPrototype
         src/main.cpp
+        src/component/moveable.h
+        src/system/moveSystem.cpp
+        src/system/moveSystem.h
 )
 target_link_libraries(WaveSurvivalPrototype PRIVATE SDL3-shared lib_engine)
 

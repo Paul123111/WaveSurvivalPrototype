@@ -1,4 +1,6 @@
 #include "world.h"
+#include "component/sprite.h"
+#include "component/transform.h"
 
 void World::load(SceneContext& scene) {
     for (const auto& entity : scene.entities) {

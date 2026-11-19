@@ -3,7 +3,7 @@
 #include "../component/transform.h"
 #include "SDL3/SDL_log.h"
 
-void RenderSystem::render(World& world, const TextureManager& textureManager, SDL_Renderer* renderer) const {
+void RenderSystem::render(World& world, SDL_Renderer* renderer) {
     SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF);
     auto transforms = world.entities.getAll<Transform>();
     auto sprites = world.entities.getAll<Sprite>();
@@ -12,7 +12,7 @@ void RenderSystem::render(World& world, const TextureManager& textureManager, SD
         for (int id : sprites->sparseSet.getDenseSet()) {
             auto& transform = transforms->getComponent(id);
             auto& sprite = sprites->getComponent(id);
-            auto* texture = textureManager.get(sprite.textureId);
+            auto* texture = world.textures.get(sprite.textureId);
 
             SDL_FRect dstRect {
                 transform.x,

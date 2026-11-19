@@ -3,9 +3,12 @@
 
 #include <string>
 #include <vector>
+#include "../system/inputSystem.h"
 
 // TODO maybe a way to serialise JSON or YAML files into a SceneContext
 // just values for the engine level fields, such as transform, sprite etc
+
+struct World;
 
 struct EngineEntityData
 {
@@ -18,6 +21,7 @@ struct SceneContext
 {
     std::vector<std::string> textures;
     std::vector<EngineEntityData> entities;
+    std::vector<std::function<void(World&, KeyArray&)>> systems;
 };
 
 #endif //WAVESURVIVALPROTOTYPE_SCENE_H

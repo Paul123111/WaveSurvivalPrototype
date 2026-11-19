@@ -11,12 +11,12 @@ enum Key
     KeyCount
 };
 
-class InputSystem
+using KeyArray = std::array<bool, KeyCount>;
+
+namespace InputSystem
 {
-private:
-public:
-    void input(SDL_Event& event, std::array<bool, KeyCount>& keyPressed);
-};
+    void input(SDL_Event& event, KeyArray& keyPressed);
+}
 
 
 #endif //WAVESURVIVALPROTOTYPE_SYSTEMINPUT_H
