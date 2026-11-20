@@ -48,6 +48,11 @@ add_executable(WaveSurvivalPrototype
         src/component/moveable.h
         src/system/moveSystem.cpp
         src/system/moveSystem.h
+        src/component/gravity.h
+        src/system/physicsSystem.cpp
+        src/system/physicsSystem.h
+        src/component/jump.h
+        src/component/constrain.h
 )
 target_link_libraries(WaveSurvivalPrototype PRIVATE SDL3-shared lib_engine)
 

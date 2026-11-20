@@ -1,0 +1,9 @@
+#ifndef WAVESURVIVALPROTOTYPE_JUMP_H
+#define WAVESURVIVALPROTOTYPE_JUMP_H
+
+struct Jump
+{
+    float yBurst = 0.f;
+};
+
+#endif //WAVESURVIVALPROTOTYPE_JUMP_H
