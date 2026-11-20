@@ -16,7 +16,7 @@ struct World
     std::vector<System> systems;
 
     // almost everything will have a transform and sprite anyway, so this is a function to create it quickly
-    int createEntityWithSprite(float x, float y, const std::string& filePath);
+    int createEntityWithSprite(const EngineEntityData& data);
     void load(SceneContext& scene);
 };
 

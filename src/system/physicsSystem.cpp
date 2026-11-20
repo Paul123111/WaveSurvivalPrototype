@@ -1,6 +1,5 @@
 #include "physicsSystem.h"
 #include <algorithm>
-#include "../component/collidable.h"
 #include "../component/constrain.h"
 #include "../component/gravity.h"
 #include "../component/hitbox.h"
@@ -53,13 +52,13 @@ void PhysicsSystem::constrain(World& world, KeyArray& keyPressed, float& dt) {
 void PhysicsSystem::checkCollision(World& world, KeyArray& keyPressed, float& dt) {
     auto* transforms = world.entities.getAll<Transform>();
     auto* hitboxes = world.entities.getAll<Hitbox>();
-    auto* collidables = world.entities.getAll<Collidable>();
-    if (collidables != nullptr) {
-        for (int id : collidables->sparseSet.getDenseSet()) {
+    auto* gravityList = world.entities.getAll<Gravity>();
+    if (gravityList != nullptr) {
+        for (int id : gravityList->sparseSet.getDenseSet()) {
             Transform& t = transforms->getComponent(id);
             Hitbox& h = hitboxes->getComponent(id);
-            Collidable& collidable = collidables->getComponent(id);
-            collidable.grounded = false;
+            Gravity& gravity = gravityList->getComponent(id);
+            gravity.grounded = false;
             float top = t.y;
             float bottom = t.y + h.height;
             float left = t.x;
@@ -91,7 +90,7 @@ void PhysicsSystem::checkCollision(World& world, KeyArray& keyPressed, float& dt
                         t.y = otherBottom;
                     } else if (closestEdge == bottomDistance) {
                         t.y = otherT.y - h.height;
-                        collidable.grounded = true;
+                        gravity.grounded = true;
                     } else if (closestEdge == leftDistance) {
                         t.x = otherRight;
                     } else if (closestEdge == rightDistance) {

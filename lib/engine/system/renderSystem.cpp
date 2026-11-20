@@ -14,14 +14,31 @@ void RenderSystem::render(World& world, SDL_Renderer* renderer) {
             auto& sprite = sprites->getComponent(id);
             auto* texture = world.textures.get(sprite.textureId);
 
+            SDL_FRect srcRect;
+            if (sprite.rectW > 0 && sprite.rectH > 0) {
+                srcRect = {
+                    sprite.rectX,
+                    sprite.rectY,
+                    sprite.rectW,
+                    sprite.rectH
+                };
+            } else {
+                srcRect = {
+                    0.f,
+                    0.f,
+                    static_cast<float>(texture->w),
+                    static_cast<float>(texture->h)
+                };
+            }
+
             SDL_FRect dstRect {
                 transform.x,
                 transform.y,
-                static_cast<float>(texture->w),
-                static_cast<float>(texture->h)
+                srcRect.w,
+                srcRect.h
             };
 
-            if (!SDL_RenderTexture(renderer, texture, nullptr, &dstRect)) {
+            if (!SDL_RenderTexture(renderer, texture, &srcRect, &dstRect)) {
                 SDL_Log("RenderTexture failed: %s", SDL_GetError());
             }
         }

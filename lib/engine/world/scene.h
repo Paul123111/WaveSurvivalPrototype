@@ -17,6 +17,10 @@ struct EngineEntityData
     float x;
     float y;
     std::string texturePath;
+    float textureRectX = 0.f;
+    float textureRectY = 0.f;
+    float textureRectW = 0.f;
+    float textureRectH = 0.f;
 };
 
 struct SceneContext
