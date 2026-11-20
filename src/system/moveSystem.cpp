@@ -1,5 +1,6 @@
 #include "moveSystem.h"
 
+#include "../component/collidable.h"
 #include "../component/jump.h"
 #include "component/transform.h"
 #include "../component/moveable.h"
@@ -37,12 +38,13 @@ void MoveSystem::move(World& world, KeyArray& keyPressed, float& dt) {
 void MoveSystem::jump(World& world, KeyArray& keyPressed, float& dt) {
     auto* moveables = world.entities.getAll<Moveable>();
     auto* jumps = world.entities.getAll<Jump>();
+    auto* collidables = world.entities.getAll<Collidable>();
     if (jumps != nullptr) {
         for (int id : jumps->sparseSet.getDenseSet()) {
             float& yVelocity = moveables->getComponent(id).yVelocity;
             float& yBurst = jumps->getComponent(id).yBurst;
-            if (keyPressed[W]) {
-                yVelocity = yBurst;
+            if (keyPressed[W] && collidables->getComponent(id).grounded) {
+                yVelocity = -yBurst;
             }
         }
     }

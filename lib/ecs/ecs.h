@@ -2,6 +2,8 @@
 #define WAVESURVIVALPROTOTYPE_ECS_H
 
 #include <cassert>
+#include <iostream>
+#include <ostream>
 #include <sparseSet.h>
 #include <utility>
 #include <vector>
@@ -22,7 +24,12 @@ public:
 
     T& getComponent(int entityId) {
         int index = sparseSet.searchIndex(entityId);
-        assert(index != -1 && "Entity does not have component");
+        if (index == -1) {
+            std::string error = "Entity does not have component ";
+            error.append(typeid(T).name());
+            std::cout << error << std::endl;
+            assert(index != -1);
+        }
         return components[index];
     }
 

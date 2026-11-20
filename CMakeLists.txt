@@ -53,6 +53,8 @@ add_executable(WaveSurvivalPrototype
         src/system/physicsSystem.h
         src/component/jump.h
         src/component/constrain.h
+        src/component/hitbox.h
+        src/component/collidable.h
 )
 target_link_libraries(WaveSurvivalPrototype PRIVATE SDL3-shared lib_engine)
 

@@ -6,6 +6,7 @@ namespace PhysicsSystem
 {
     void gravity(World& world, KeyArray& keyPressed, float& dt);
     void constrain(World& world, KeyArray& keyPressed, float& dt);
+    void checkCollision(World& world, KeyArray& keyPressed, float& dt);
 };
 
 
