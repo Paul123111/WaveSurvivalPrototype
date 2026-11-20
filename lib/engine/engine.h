@@ -8,7 +8,14 @@
 #include "world/scene.h"
 #include "world/world.h"
 
-// TODO timer for frames
+struct Timer
+{
+    Uint64 last = 0;
+    Uint64 current = 0;
+    float dt = 0.f;
+    void delta();
+    void init();
+};
 
 class Engine
 {
@@ -21,6 +28,8 @@ private:
 
     SceneContext m_sceneContext;
     World m_world;
+
+    Timer m_timer;
 public:
     void start(SceneContext& scene);
     void run();

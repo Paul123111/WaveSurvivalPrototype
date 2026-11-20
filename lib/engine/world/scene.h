@@ -10,6 +10,8 @@
 
 struct World;
 
+using System = std::function<void(World&, KeyArray&, float&)>;
+
 struct EngineEntityData
 {
     float x;
@@ -21,7 +23,7 @@ struct SceneContext
 {
     std::vector<std::string> textures;
     std::vector<EngineEntityData> entities;
-    std::vector<std::function<void(World&, KeyArray&)>> systems;
+    std::vector<System> systems;
 };
 
 #endif //WAVESURVIVALPROTOTYPE_SCENE_H

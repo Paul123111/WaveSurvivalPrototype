@@ -9,6 +9,7 @@ void Engine::start(SceneContext& scene) {
             SDL_CreateRenderer(m_window, nullptr),
             SDL_DestroyRenderer
     );
+    m_timer.init();
     loadScene(scene);
 }
 
@@ -17,8 +18,9 @@ void Engine::run() {
         while(SDL_PollEvent(&m_event) != 0) {
             InputSystem::input(m_event, m_keyPressed);
         }
-        for (auto& system : m_world.systems) {
-            system(m_world, m_keyPressed);
+        m_timer.delta();
+        for (auto& updateSystem : m_world.systems) {
+            updateSystem(m_world, m_keyPressed, m_timer.dt);
         }
         RenderSystem::render(m_world, m_renderer.get());
     }
@@ -34,4 +36,14 @@ void Engine::loadScene(SceneContext& scene) {
     }
     m_world.systems = scene.systems;
     m_world.load(scene);
+}
+
+void Timer::init() {
+    last = SDL_GetPerformanceCounter();
+}
+
+void Timer::delta() {
+    current = SDL_GetPerformanceCounter();
+    dt = static_cast<float>(current-last) / static_cast<float>(SDL_GetPerformanceFrequency());
+    last = current;
 }

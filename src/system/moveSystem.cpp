@@ -4,7 +4,7 @@
 
 // NOTE: example system for testing
 
-void MoveSystem::move(World& world, KeyArray& keyPressed) {
+void MoveSystem::move(World& world, KeyArray& keyPressed, float& dt) {
     auto* transforms = world.entities.getAll<Transform>();
     auto* moveables = world.entities.getAll<Moveable>();
     if (moveables != nullptr) {
@@ -14,16 +14,16 @@ void MoveSystem::move(World& world, KeyArray& keyPressed) {
             float& xVelocity = moveables->getComponent(id).xVelocity;
             float& yVelocity = moveables->getComponent(id).yVelocity;
             if (keyPressed[W]) {
-                y -= yVelocity;
+                y -= yVelocity * dt;
             }
             if (keyPressed[A]) {
-                x -= xVelocity;
+                x -= xVelocity * dt;
             }
             if (keyPressed[S]) {
-                y += yVelocity;
+                y += yVelocity * dt;
             }
             if (keyPressed[D]) {
-                x += xVelocity;
+                x += xVelocity * dt;
             }
         }
     }

@@ -19,7 +19,7 @@ int main(int argc, char *argv[]) {
         {MoveSystem::move}
     };
 
-    engine.getWorld().entities.add<Moveable>(0, 0.1f, 0.2f);
+    engine.getWorld().entities.add<Moveable>(0, 100.f, 100.f);
 
     // Setup and run game engine
     engine.start(testScene);

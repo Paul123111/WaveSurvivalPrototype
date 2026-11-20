@@ -5,7 +5,7 @@
 
 namespace MoveSystem
 {
-    void move(World& world, KeyArray& keyPressed);
+    void move(World& world, KeyArray& keyPressed, float& dt);
 };
 
 
