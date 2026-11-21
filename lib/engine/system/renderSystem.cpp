@@ -1,4 +1,6 @@
 #include "renderSystem.h"
+
+#include "tilemapSystem.h"
 #include "../component/sprite.h"
 #include "../component/transform.h"
 #include "SDL3/SDL_log.h"
@@ -8,6 +10,7 @@ void RenderSystem::render(World& world, SDL_Renderer* renderer) {
     auto transforms = world.entities.getAll<Transform>();
     auto sprites = world.entities.getAll<Sprite>();
     SDL_RenderClear(renderer);
+    TilemapSystem::render(world, renderer);
     if (sprites != nullptr) {
         for (int id : sprites->sparseSet.getDenseSet()) {
             auto& transform = transforms->getComponent(id);

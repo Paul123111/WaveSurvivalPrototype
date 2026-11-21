@@ -5,6 +5,7 @@
 #include "../resource/textureManager.h"
 #include "scene.h"
 #include "../system/InputSystem.h"
+#include "component/tilemap.h"
 
 // TODO later on i may need a persistent set that stays even when changing scenes
 // TODO view method
