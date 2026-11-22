@@ -51,64 +51,12 @@ void PhysicsSystem::constrain(World& world, KeyArray& keyPressed, float& dt) {
     }
 }
 
-void PhysicsSystem::checkCollision(World& world, KeyArray& keyPressed, float& dt) {
-    auto* transforms = world.entities.getAll<Transform>();
-    auto* hitboxes = world.entities.getAll<Hitbox>();
-    auto* gravityList = world.entities.getAll<Gravity>();
-    if (gravityList != nullptr) {
-        for (int id : gravityList->sparseSet.getDenseSet()) {
-            Transform& t = transforms->getComponent(id);
-            Hitbox& h = hitboxes->getComponent(id);
-            Gravity& gravity = gravityList->getComponent(id);
-            gravity.grounded = true;
-            float top = t.y;
-            float bottom = t.y + h.height;
-            float left = t.x;
-            float right = t.x + h.width;
-            for (int id2 : hitboxes->sparseSet.getDenseSet()) {
-                if (id == id2) continue;
-                Hitbox& otherH = hitboxes->getComponent(id2);
-                Transform& otherT = transforms->getComponent(id2);
-                float otherTop = otherT.y;
-                float otherBottom = otherT.y + otherH.height;
-                float otherLeft = otherT.x;
-                float otherRight = otherT.x + otherH.width;
-                if (right > otherLeft &&
-                    left < otherRight &&
-                    top < otherBottom &&
-                    bottom > otherTop) {
-                    float topDistance = otherBottom - top;
-                    float bottomDistance = -(otherTop - bottom);
-                    float leftDistance = otherRight - left;
-                    float rightDistance = -(otherLeft - right);
-
-                    if (topDistance <= 0) topDistance = 10000.f;
-                    if (bottomDistance <= 0) bottomDistance = 10000.f;
-                    if (leftDistance <= 0) leftDistance = 10000.f;
-                    if (rightDistance <= 0) rightDistance = 10000.f;
-
-                    float closestEdge = std::min({topDistance, bottomDistance, leftDistance, rightDistance});
-                    if (closestEdge == topDistance) {
-                        t.y = otherBottom;
-                    } else if (closestEdge == bottomDistance) {
-                        t.y = otherT.y - h.height;
-                        gravity.grounded = true;
-                    } else if (closestEdge == leftDistance) {
-                        t.x = otherRight;
-                    } else if (closestEdge == rightDistance) {
-                        t.x = otherT.x - h.width;
-                    }
-                }
-            }
-        }
-    }
-}
-
 void PhysicsSystem::checkTilemapCollision(World& world, KeyArray& keyPressed, float& dt) {
     auto tilemaps = world.entities.getAll<Tilemap>();
     auto* transforms = world.entities.getAll<Transform>();
     auto* hitboxes = world.entities.getAll<Hitbox>();
     auto* gravityList = world.entities.getAll<Gravity>();
+    auto* moveable = world.entities.getAll<Moveable>();
 
     for (int id : tilemaps->sparseSet.getDenseSet()) {
         auto tilemap = tilemaps->getComponent(id);
@@ -117,58 +65,19 @@ void PhysicsSystem::checkTilemapCollision(World& world, KeyArray& keyPressed, fl
         for (int id2 : gravityList->sparseSet.getDenseSet()) {
             Transform& t = transforms->getComponent(id2);
             Hitbox& h = hitboxes->getComponent(id2);
-            Gravity& gravity = gravityList->getComponent(id2);
-            gravity.grounded = false;
+            Moveable& m = moveable->getComponent(id2);
 
             int xTile = std::floor(t.x/tilemap.tileSize);
             int yTile = std::floor(t.y/tilemap.tileSize);
             int w = tilemapData.width;
             int tileIndex = xTile + (yTile * w);
-            std::array<int, 9> tileIndexes = {tileIndex-w-1, tileIndex-w, tileIndex-w+1, tileIndex-1, tileIndex, tileIndex+1, tileIndex+w-1, tileIndex+w, tileIndex+w+1};
-
-            float top = t.y;
-            float bottom = t.y + h.height;
-            float left = t.x;
-            float right = t.x + h.width;
+            std::vector<int> tileIndexes = getTilesInRadius(tileIndex, w, std::ceil(h.width/tilemap.tileSize));
 
             for (int i : tileIndexes) {
                 if (checkTile(tilemapData.tiles, i) == -1) continue;
-                Hitbox otherH = Hitbox{tilemap.tileSize, tilemap.tileSize};
-                Transform otherT = Transform{static_cast<float>(i%w)*tilemap.tileSize, static_cast<float>(std::floor(i/w))*tilemap.tileSize};
-                std::cout << static_cast<float>(i%w) << " " << static_cast<float>(std::floor(i/w)) << std::endl;
-                float otherTop = otherT.y;
-                float otherBottom = otherT.y + otherH.height;
-                float otherLeft = otherT.x;
-                float otherRight = otherT.x + otherH.width;
-                if (right > otherLeft &&
-                    left < otherRight &&
-                    top < otherBottom &&
-                    bottom > otherTop) {
-                    float topDistance = otherBottom - top;
-                    float bottomDistance = -(otherTop - bottom);
-                    float leftDistance = otherRight - left;
-                    float rightDistance = -(otherLeft - right);
-
-                    if (topDistance <= 0) topDistance = 10000.f;
-                    if (bottomDistance <= 0) bottomDistance = 10000.f;
-                    if (leftDistance <= 0) leftDistance = 10000.f;
-                    if (rightDistance <= 0) rightDistance = 10000.f;
-
-                    float closestEdge = std::min({topDistance, bottomDistance, leftDistance, rightDistance});
-                    if (closestEdge == topDistance) {
-                        t.y = otherBottom;
-                    }
-                    if (closestEdge == bottomDistance) {
-                        t.y = otherT.y - h.height;
-                        gravity.grounded = true;
-                    }
-                    if (closestEdge == leftDistance) {
-                        t.x = otherRight;
-                    }
-                    if (closestEdge == rightDistance) {
-                        t.x = otherT.x - h.width;
-                    }
-                }
+                auto otherH = Hitbox{tilemap.tileSize, tilemap.tileSize};
+                auto otherT = Transform{static_cast<float>(i%w)*tilemap.tileSize, static_cast<float>(std::floor(i/w))*tilemap.tileSize};
+                checkHitboxCollision(t, h, otherT, otherH, m);
             }
         }
     }
@@ -179,4 +88,61 @@ int PhysicsSystem::checkTile(std::vector<int> tiles, int index) {
         return tiles[index];
     }
     return -1;
+}
+
+void PhysicsSystem::checkHitboxCollision(Transform& t, Hitbox& h, Transform& otherT, Hitbox& otherH, Moveable& m) {
+    float top = t.y;
+    float bottom = t.y + h.height;
+    float left = t.x;
+    float right = t.x + h.width;
+
+    float otherTop = otherT.y;
+    float otherBottom = otherT.y + otherH.height;
+    float otherLeft = otherT.x;
+    float otherRight = otherT.x + otherH.width;
+
+    if (right > otherLeft &&
+        left < otherRight &&
+        top < otherBottom &&
+        bottom > otherTop) {
+        float overlapX = std::min(t.x + h.width, otherT.x + otherH.width) - std::max(t.x, otherT.x);
+        float overlapY = std::min(t.y + h.height, otherT.y + otherH.height) - std::max(t.y, otherT.y);
+        if (overlapX < overlapY*2) {
+            t.x -= (t.x < otherT.x) ? overlapX : -overlapX;
+            m.xVelocity -= (t.x < otherT.x) ? std::abs(m.xVelocity/4) : -std::abs(m.xVelocity/4);
+        } else {
+            t.y -= (t.y < otherT.y) ? overlapY : -overlapY;
+            m.yVelocity -= (t.y < otherT.y) ? std::abs(m.yVelocity/4) : -std::abs(m.yVelocity/4);
+        }
+    }
+}
+
+void PhysicsSystem::physicsTick(World& world, KeyArray& keyPressed, float& dt) {
+    auto* transforms = world.entities.getAll<Transform>();
+    auto* moveables = world.entities.getAll<Moveable>();
+    if (moveables != nullptr) {
+        for (int id : moveables->sparseSet.getDenseSet()) {
+            float& x = transforms->getComponent(id).x;
+            float& y = transforms->getComponent(id).y;
+            float& xVelocity = moveables->getComponent(id).xVelocity;
+            float& yVelocity = moveables->getComponent(id).yVelocity;
+            x += xVelocity * dt;
+            y += yVelocity * dt;
+        }
+    }
+}
+
+std::vector<int> PhysicsSystem::getTilesInRadius(int index, int w, int radius) {
+    std::vector<int> tileIndices;
+    int currentIndex = index-(w*radius)-radius;
+    for(int i = 0; i < radius*2+1; i++) {
+        for (int j = 0; j < radius*2+1; j++) {
+            tileIndices.push_back(currentIndex);
+            // std::cout << tileIndices.back() << " ";
+            currentIndex++;
+        }
+        currentIndex += w;
+        currentIndex -= radius*2+1;
+    }
+    return tileIndices;
 }

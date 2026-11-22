@@ -28,19 +28,22 @@ int main(int argc, char *argv[]) {
             PhysicsSystem::gravity,
             MoveSystem::jump,
             MoveSystem::move,
+            PhysicsSystem::physicsTick,
             PhysicsSystem::checkTilemapCollision,
             PhysicsSystem::constrain,
         }
     };
 
     engine.getWorld().entities.add<Moveable>(0, 300.f, 0.f);
-    engine.getWorld().entities.add<Gravity>(0, 100.f, 200.f);
+    engine.getWorld().entities.add<Gravity>(0, 100.f, 200.f, true);
     engine.getWorld().entities.add<Jump>(0, 800.f);
     engine.getWorld().entities.add<Hitbox>(0, 32.f, 32.f);
     engine.getWorld().entities.add<Constrain>(0, 0.f, -200.f, 800.f, 520.f);
 
     // Setup and run game engine
     engine.start(testScene);
+    engine.getWorld().createTilemapEntity(8, "testTilemap.png", "PrototypeTiles.png", true);
+    engine.getWorld().createTilemapEntity(16, "testTilemap.png", "PrototypeTiles.png", true);
     engine.getWorld().createTilemapEntity(32, "testTilemap.png", "PrototypeTiles.png", true);
 
     engine.run();
