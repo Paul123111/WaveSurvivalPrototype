@@ -1,6 +1,7 @@
 #ifndef WAVESURVIVALPROTOTYPE_TILEMAP_H
 #define WAVESURVIVALPROTOTYPE_TILEMAP_H
-#include <array>
+
+#include <vector>
 
 // TODO tilemap should be an array that renders a lot of tiles in one batch
 // it will support one texture
@@ -15,7 +16,7 @@
 
 struct Tilemap
 {
-    int tileSize = 32;
+    float tileSize = 32;
     int tilemapId = 0;
     int textureId = 0;
     bool collision = false;
@@ -23,9 +24,9 @@ struct Tilemap
 
 struct TilemapData
 {
-    static constexpr int w = 16;
-    static constexpr int h = 16;
-    std::array<int, w*h> tiles;
+    int width = 0;
+    int height = 0;
+    std::vector<int> tiles;
 };
 
 #endif //WAVESURVIVALPROTOTYPE_TILEMAP_H

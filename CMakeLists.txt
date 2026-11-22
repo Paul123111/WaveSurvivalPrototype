@@ -29,6 +29,19 @@ FetchContent_Declare(
         GIT_REPOSITORY https://github.com/google/googletest.git
         GIT_TAG v1.18.0
 )
+FetchContent_Declare(
+        LodePNG
+        GIT_REPOSITORY https://github.com/lvandeve/lodepng.git
+        GIT_TAG 7b2893e35891c0c85bee5595caafaf3c2044b409
+)
+# lodepng does not have a library name by default
+FetchContent_MakeAvailable(LodePNG)
+add_library(lodepng STATIC
+        ${lodepng_SOURCE_DIR}/lodepng.cpp
+        ${lodepng_SOURCE_DIR}/lodepng.h
+)
+target_include_directories(lodepng PUBLIC ${lodepng_SOURCE_DIR})
+
 FetchContent_MakeAvailable(SDL3 SDL3_image GoogleTest)
 
 # my libraries

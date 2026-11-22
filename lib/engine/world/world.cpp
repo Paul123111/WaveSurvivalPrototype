@@ -15,3 +15,11 @@ int World::createEntityWithSprite(const EngineEntityData& data) {
     return entityId;
 }
 
+int World::createTilemapEntity(int tileSize, std::string tilemapFilename, std::string textureFilename, bool hasCollision) {
+    int entityId = entities.addEntity<Transform>(0.f, 0.f);
+    int tilemapDataId = tilemapDataManager.load(tilemapFilename);
+    int textureId = textures.getId(textureFilename);
+    entities.add<Tilemap>(entityId, static_cast<float>(tileSize), tilemapDataId, textureId, hasCollision);
+    return entityId;
+}
+

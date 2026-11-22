@@ -4,7 +4,7 @@
 
 void Engine::start(SceneContext& scene) {
     SDL_Init(SDL_INIT_VIDEO);
-    m_window = SDL_CreateWindow("WaveSurvivalPrototype", 800, 480, 0);
+    m_window = SDL_CreateWindow("WaveSurvivalPrototype", 800, 512, 0);
     m_renderer = std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>>(
             SDL_CreateRenderer(m_window, nullptr),
             SDL_DestroyRenderer
