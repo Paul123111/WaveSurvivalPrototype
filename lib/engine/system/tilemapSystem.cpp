@@ -8,9 +8,9 @@
 void TilemapSystem::render(World& world, SDL_Renderer* renderer) {
     auto* tilemaps = world.entities.getAll<Tilemap>();
     for (int id : tilemaps->sparseSet.getDenseSet()) {
-        auto tilemap = tilemaps->getComponent(id);
+        auto tilemap = tilemaps->get(id);
         auto* texture = world.textures.get(tilemap.textureId);
-        auto tilemapData = world.tilemapDataManager.get(tilemap.tilemapId);
+        auto tilemapData = world.tilemapDataManager.get(tilemap.tilemapDataId);
 
         for (int i = 0; i < tilemapData.tiles.size(); i++) {
             if (tilemapData.tiles[i] != -1) {

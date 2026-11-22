@@ -6,17 +6,14 @@
 #include <lodepng.h>
 
 int TilemapDataManager::load(const std::string& filename) {
-    //the pixels are now in the vector "image", 4 bytes per pixel, ordered RGBARGBA..., use it as texture, draw it, ...
+    // the vector image uses 4 bytes per pixel, ordered RGBARGBA
     std::vector<unsigned char> image;
     unsigned width, height;
-    if(unsigned error = lodepng::decode(image, width, height, "res/tilemap/" + filename))
+    // get pixels in png
+    if(unsigned error = lodepng::decode(image, width, height, "res/tilemap/" + filename)) {
         std::cout << "decoder error " << error << ": " << lodepng_error_text(error) << std::endl;
-
-    // std::cout << image.size() << " " << width << " " << height << std::endl;
-    // for (auto x : image) {
-    //     std::cout << static_cast<int>(x) << " ";
-    // }
-
+    }
+    // assign pixels in image to different tiles based on the m_colourToTile vector
     std::vector<int> tiles;
     for (int i = 0; i < image.size(); i+=4) {
         RGBA pixel = {image[i], image[i+1], image[i+2], image[i+3]};
@@ -25,14 +22,12 @@ int TilemapDataManager::load(const std::string& filename) {
                 tiles.push_back(j);
                 break;
             }
-            // std::cout << static_cast<int>(pixel[0]) << " " << static_cast<int>(pixel[1]) << " " << static_cast<int>(pixel[2]) << " " << static_cast<int>(pixel[3]) << std::endl;
             // if no colour in vector matched
             if (j == m_colourToTile.size() - 1) {
                 tiles.push_back(-1);
             }
         }
     }
-
     TilemapData tilemapData = {static_cast<int>(width), static_cast<int>(height), tiles};
     m_tilemapDataVector.push_back(tilemapData);
     m_filenames.push_back(filename);

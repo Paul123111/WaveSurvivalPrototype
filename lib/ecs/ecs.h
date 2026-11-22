@@ -22,7 +22,7 @@ public:
         return sparseSet.searchIndex(entityId) != -1;
     }
 
-    T& getComponent(int entityId) {
+    T& get(int entityId) {
         int index = sparseSet.searchIndex(entityId);
         if (index == -1) {
             std::string error = "Entity does not have component ";
@@ -33,21 +33,25 @@ public:
         return components[index];
     }
 
-    void addComponent(int entityId, T component) {
+    void add(int entityId, T component) {
         if (sparseSet.insertValue(entityId)) {
             components.push_back(std::move(component));
         }
     }
 
-    void deleteComponent(int entityId) {
+    void remove(int entityId) {
         int index = sparseSet.searchIndex(entityId);
         if (sparseSet.deleteValue(entityId)) {
             components.erase(components.begin() + index);
         }
     }
 
-    std::vector<T> getComponentsVector() {
+    std::vector<T> getVector() {
         return components;
+    }
+
+    std::vector<int> getIds() const {
+        return sparseSet.getDenseSet();
     }
 };
 

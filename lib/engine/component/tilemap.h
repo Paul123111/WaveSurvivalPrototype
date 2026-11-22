@@ -16,9 +16,10 @@
 struct Tilemap
 {
     float tileSize = 32;
-    int tilemapId = 0;
+    int tilemapDataId = 0;
     int textureId = 0;
     bool collision = false;
+
 };
 
 struct TilemapData

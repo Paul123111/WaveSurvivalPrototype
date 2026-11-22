@@ -13,8 +13,8 @@ void RenderSystem::render(World& world, SDL_Renderer* renderer) {
     TilemapSystem::render(world, renderer);
     if (sprites != nullptr) {
         for (int id : sprites->sparseSet.getDenseSet()) {
-            auto& transform = transforms->getComponent(id);
-            auto& sprite = sprites->getComponent(id);
+            auto& transform = transforms->get(id);
+            auto& sprite = sprites->get(id);
             auto* texture = world.textures.get(sprite.textureId);
 
             SDL_FRect srcRect;

@@ -5,6 +5,7 @@
 #include "../component/hitbox.h"
 #include "../component/moveable.h"
 
+// TODO separate out some of these functions into TilemapSystem namespace
 namespace PhysicsSystem
 {
     void gravity(World& world, KeyArray& keyPressed, float& dt);
@@ -14,6 +15,7 @@ namespace PhysicsSystem
     void checkHitboxCollision(Transform& t, Hitbox& h, Transform& otherT, Hitbox& otherH, Moveable& m);
     void physicsTick(World& world, KeyArray& keyPressed, float& dt);
     std::vector<int> getTilesInRadius(int index, int w, int radius);
+    int positionToTileIndex(Transform& t, Tilemap& tilemap, int w);
 }
 
 

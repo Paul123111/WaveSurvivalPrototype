@@ -19,8 +19,8 @@ public:
         }
         T component = T{std::forward<Args>(args)...};
         auto* vec = getAll<T>();
-        vec->addComponent(entityId, component);
-        return vec->getComponent(entityId);
+        vec->add(entityId, component);
+        return vec->get(entityId);
     }
 
     template <typename T>

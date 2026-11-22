@@ -12,7 +12,7 @@ void MoveSystem::move(World& world, KeyArray& keyPressed, float& dt) {
 
     if (moveables != nullptr) {
         for (int id : moveables->sparseSet.getDenseSet()) {
-            float& xVelocity = moveables->getComponent(id).xVelocity;
+            float& xVelocity = moveables->get(id).xVelocity;
             if (keyPressed[A]) {
                 xVelocity = -300.f;
             } else if (keyPressed[D]) {
@@ -30,9 +30,9 @@ void MoveSystem::jump(World& world, KeyArray& keyPressed, float& dt) {
     auto* gravityList = world.entities.getAll<Gravity>();
     if (jumps != nullptr) {
         for (int id : jumps->sparseSet.getDenseSet()) {
-            float& yVelocity = moveables->getComponent(id).yVelocity;
-            float& yBurst = jumps->getComponent(id).yBurst;
-            if (keyPressed[W] && gravityList->getComponent(id).grounded) {
+            float& yVelocity = moveables->get(id).yVelocity;
+            float& yBurst = jumps->get(id).yBurst;
+            if (keyPressed[W] && gravityList->get(id).grounded) {
                 yVelocity = -yBurst;
             }
         }
