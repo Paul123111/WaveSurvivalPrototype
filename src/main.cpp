@@ -23,13 +23,12 @@ int main(int argc, char *argv[]) {
         {"PrototypeTiles.png", "02-potion.png"},
         {
         {100.f, 100.f, "PrototypeTiles.png", 96.f, 96.f, 32.f, 32.f},
-        {200.f, 200.f, "PrototypeTiles.png"},
         },
         {
             PhysicsSystem::gravity,
             MoveSystem::jump,
             MoveSystem::move,
-            PhysicsSystem::checkCollision,
+            PhysicsSystem::checkTilemapCollision,
             PhysicsSystem::constrain,
         }
     };
@@ -38,11 +37,11 @@ int main(int argc, char *argv[]) {
     engine.getWorld().entities.add<Gravity>(0, 100.f, 200.f);
     engine.getWorld().entities.add<Jump>(0, 800.f);
     engine.getWorld().entities.add<Hitbox>(0, 32.f, 32.f);
-    engine.getWorld().entities.add<Constrain>(0, 0.f, -200.f, 800.f, 480.f);
+    engine.getWorld().entities.add<Constrain>(0, 0.f, -200.f, 800.f, 520.f);
 
     // Setup and run game engine
     engine.start(testScene);
-    engine.getWorld().createTilemapEntity(32, "testTilemap.png", "PrototypeTiles.png", false);
+    engine.getWorld().createTilemapEntity(32, "testTilemap.png", "PrototypeTiles.png", true);
 
     engine.run();
 

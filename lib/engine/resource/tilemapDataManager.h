@@ -14,7 +14,8 @@ private:
     std::vector<TilemapData> m_tilemapDataVector;
     std::vector<std::string> m_filenames;
     std::vector<RGBA> m_colourToTile = {
-        {0, 0, 0, 255}
+        {0, 0, 0, 255},
+        {255, 0, 0, 255}
     };
 public:
     int load(const std::string& filename);

@@ -3,8 +3,7 @@
 
 #include <vector>
 
-// TODO tilemap should be an array that renders a lot of tiles in one batch
-// it will support one texture
+// tilemap supports one texture
 //
 // spriteRow will be calculated by taking (texture->w)/tileSize
 // assert error if the texture is not evenly divisible by tileSize

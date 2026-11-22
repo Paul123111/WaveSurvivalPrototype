@@ -7,7 +7,6 @@
 
 void TilemapSystem::render(World& world, SDL_Renderer* renderer) {
     auto* tilemaps = world.entities.getAll<Tilemap>();
-    // TODO render Tilemaps
     for (int id : tilemaps->sparseSet.getDenseSet()) {
         auto tilemap = tilemaps->getComponent(id);
         auto* texture = world.textures.get(tilemap.textureId);
@@ -29,6 +28,7 @@ void TilemapSystem::render(World& world, SDL_Renderer* renderer) {
                     srcRect.h
                 };
 
+                // TODO batch texture calls together rather than rendering each tile separately
                 if (!SDL_RenderTexture(renderer, texture, &srcRect, &dstRect)) {
                     SDL_Log("RenderTexture failed: %s", SDL_GetError());
                 }
