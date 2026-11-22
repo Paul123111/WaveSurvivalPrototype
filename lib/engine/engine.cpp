@@ -1,6 +1,9 @@
 #include "engine.h"
 #include <SDL3/SDL.h>
+
+#include "system/physicsSystem.h"
 #include "system/RenderSystem.h"
+#include "system/tilemapSystem.h"
 
 void Engine::start(SceneContext& scene) {
     SDL_Init(SDL_INIT_VIDEO);
@@ -19,6 +22,10 @@ void Engine::run() {
             InputSystem::input(m_event, m_keyPressed);
         }
         m_timer.delta();
+        PhysicsSystem::gravity(m_world, m_keyPressed, m_timer.dt);
+        PhysicsSystem::physicsTick(m_world, m_keyPressed, m_timer.dt);
+        TilemapSystem::checkTilemapCollision(m_world, m_keyPressed, m_timer.dt);
+        PhysicsSystem::constrain(m_world, m_keyPressed, m_timer.dt);
         for (auto& updateSystem : m_world.systems) {
             updateSystem(m_world, m_keyPressed, m_timer.dt);
         }

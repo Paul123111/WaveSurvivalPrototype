@@ -31,6 +31,12 @@ public:
         return static_cast<ComponentVector<T>*>(pools[typeid(T)]);
     }
 
+    template <typename T>
+    std::vector<int> getIds() {
+        assert(pools.find(typeid(T)) != pools.end());
+        return static_cast<ComponentVector<T>*>(pools[typeid(T)])->sparseSet.getDenseSet();
+    }
+
     template <typename T, typename... Args>
     int addEntity(Args&&... args) {
         add<T>(m_nextId, std::forward<Args>(args)...);

@@ -22,6 +22,7 @@ struct Tilemap
 
 };
 
+// TilemapData is a component
 struct TilemapData
 {
     int width = 0;

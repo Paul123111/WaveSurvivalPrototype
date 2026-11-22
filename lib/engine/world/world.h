@@ -10,6 +10,7 @@
 
 // TODO later on i may need a persistent set that stays even when changing scenes
 // TODO view method
+// so that every entity id with a specific set of components can be fetched
 
 struct World
 {

@@ -1,38 +1,37 @@
 #include "moveSystem.h"
-
-#include "../component/gravity.h"
 #include "../component/jump.h"
-#include "component/transform.h"
-#include "../component/moveable.h"
-
-// NOTE: example system for testing
+#include "../component/playerWalkInput.h"
+#include "component/gravity.h"
+#include "component/rigidbody.h"
 
 void MoveSystem::move(World& world, KeyArray& keyPressed, float& dt) {
-    auto* moveables = world.entities.getAll<Moveable>();
+    auto* playerWalkInputVector = world.entities.getAll<PlayerWalkInput>();
+    auto* rigidbodyVector = world.entities.getAll<Rigidbody>();
 
-    if (moveables != nullptr) {
-        for (int id : moveables->sparseSet.getDenseSet()) {
-            float& xVelocity = moveables->get(id).xVelocity;
-            if (keyPressed[A]) {
-                xVelocity = -300.f;
-            } else if (keyPressed[D]) {
-                xVelocity = 300.f;
-            } else {
-                xVelocity = 0.f;
-            }
+    if (playerWalkInputVector == nullptr) return;
+    for (int id : playerWalkInputVector->sparseSet.getDenseSet()) {
+        auto& playerWalkInput = playerWalkInputVector->get(id);
+        auto& rb = rigidbodyVector->get(id);
+
+        if (keyPressed[A]) {
+            rb.xVelocity = -playerWalkInput.speed;
+        } else if (keyPressed[D]) {
+            rb.xVelocity = playerWalkInput.speed;
+        } else {
+            rb.xVelocity = 0.f;
         }
     }
 }
 
 void MoveSystem::jump(World& world, KeyArray& keyPressed, float& dt) {
-    auto* moveables = world.entities.getAll<Moveable>();
+    auto* rigidbodyVector = world.entities.getAll<Rigidbody>();
     auto* jumps = world.entities.getAll<Jump>();
     auto* gravityList = world.entities.getAll<Gravity>();
     if (jumps != nullptr) {
         for (int id : jumps->sparseSet.getDenseSet()) {
-            float& yVelocity = moveables->get(id).yVelocity;
+            float& yVelocity = rigidbodyVector->get(id).yVelocity;
             float& yBurst = jumps->get(id).yBurst;
-            if (keyPressed[W] && gravityList->get(id).grounded) {
+            if (keyPressed[W]) {
                 yVelocity = -yBurst;
             }
         }

@@ -18,6 +18,8 @@ add_library(lib_engine STATIC
         system/tilemapSystem.h
         resource/tilemapDataManager.cpp
         resource/tilemapDataManager.h
+        system/physicsSystem.cpp
+        system/physicsSystem.h
 )
 target_include_directories(lib_engine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_compile_features(lib_engine PUBLIC cxx_std_17)
