@@ -8,6 +8,7 @@
 #include "component/jump.h"
 #include "component/playerWalkInput.h"
 #include "component/rigidbody.h"
+#include "component/transform.h"
 #include "system/moveSystem.h"
 
 int main(int argc, char *argv[]) {
@@ -37,7 +38,6 @@ int main(int argc, char *argv[]) {
     engine.getWorld().createTilemapEntity(8, "testTilemap.png", "PrototypeTiles.png", true);
     engine.getWorld().createTilemapEntity(16, "testTilemap.png", "PrototypeTiles.png", true);
     engine.getWorld().createTilemapEntity(32, "testTilemap.png", "PrototypeTiles.png", true);
-
     engine.run();
 
     // End program
