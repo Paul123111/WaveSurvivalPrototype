@@ -9,13 +9,12 @@ struct Moveable;
 
 namespace PhysicsSystem
 {
-    void physicsTick(World& world, KeyArray& keyPressed, float& dt);
+    void physicsTick(World& world, KeyArray& keys, float& dt);
 
-    void gravity(World& world, KeyArray& keyPressed, float& dt);
-    void constrain(World& world, KeyArray& keyPressed, float& dt);
+    void gravity(World& world, KeyArray& keys, float& dt);
+    void constrain(World& world, KeyArray& keys, float& dt);
 
     void checkHitboxCollision(Transform& t, Hitbox& h, Transform& otherT, Hitbox& otherH, Rigidbody& m);
-
 }
 
 #endif //WAVESURVIVALPROTOTYPE_PHYSICSSYSTEM_H

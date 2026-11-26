@@ -24,7 +24,7 @@ private:
     std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>> m_renderer;
 
     SDL_Event m_event = SDL_Event();
-    KeyArray m_keyPressed{};
+    KeyArray m_keys{};
 
     SceneContext m_sceneContext;
     World m_world;

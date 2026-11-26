@@ -1,21 +1,21 @@
 #include "inputSystem.h"
 
-void InputSystem::input(SDL_Event& event, std::array<bool, KeyCount>& keyPressed) {
+void InputSystem::input(SDL_Event& event, KeyArray& keys) {
     if(event.type == SDL_EVENT_QUIT) {
-        keyPressed[Quit] = true;
+        keys[Quit].pressed = true;
     } else if (event.type == SDL_EVENT_KEY_DOWN) {
         switch (event.key.key) {
         case SDLK_W:
-            keyPressed[W] = true;
+            keys[W].pressed = true;
             break;
         case SDLK_A:
-            keyPressed[A] = true;
+            keys[A].pressed = true;
             break;
         case SDLK_S:
-            keyPressed[S] = true;
+            keys[S].pressed = true;
             break;
         case SDLK_D:
-            keyPressed[D] = true;
+            keys[D].pressed = true;
             break;
         default:
             break;
@@ -23,16 +23,16 @@ void InputSystem::input(SDL_Event& event, std::array<bool, KeyCount>& keyPressed
     } else if (event.type == SDL_EVENT_KEY_UP) {
         switch (event.key.key) {
         case SDLK_W:
-            keyPressed[W] = false;
+            keys[W].pressed = false;
             break;
         case SDLK_A:
-            keyPressed[A] = false;
+            keys[A].pressed = false;
             break;
         case SDLK_S:
-            keyPressed[S] = false;
+            keys[S].pressed = false;
             break;
         case SDLK_D:
-            keyPressed[D] = false;
+            keys[D].pressed = false;
             break;
         default:
             break;

@@ -11,11 +11,16 @@ enum Key
     KeyCount
 };
 
-using KeyArray = std::array<bool, KeyCount>;
+struct KeyState
+{
+    bool pressed = false;
+};
+
+using KeyArray = std::array<KeyState, KeyCount>;
 
 namespace InputSystem
 {
-    void input(SDL_Event& event, KeyArray& keyPressed);
+    void input(SDL_Event& event, KeyArray& keys);
 }
 
 

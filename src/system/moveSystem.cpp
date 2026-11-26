@@ -4,16 +4,16 @@
 #include "component/gravity.h"
 #include "component/rigidbody.h"
 
-void MoveSystem::move(World& world, KeyArray& keyPressed, float& dt) {
+void MoveSystem::move(World& world, KeyArray& keys, float& dt) {
     auto* playerWalkInputVector = world.entities.getAll<PlayerWalkInput>();
     auto* rigidbodyVector = world.entities.getAll<Rigidbody>();
     const auto view = world.view<PlayerWalkInput, Rigidbody>();
     for (int id : view) {
         auto& playerWalkInput = world.get<PlayerWalkInput>(id);
         auto& rb = world.get<Rigidbody>(id);
-        if (keyPressed[A]) {
+        if (keys[A].pressed) {
             rb.xVelocity = -playerWalkInput.speed;
-        } else if (keyPressed[D]) {
+        } else if (keys[D].pressed) {
             rb.xVelocity = playerWalkInput.speed;
         } else {
             rb.xVelocity = 0.f;
@@ -21,12 +21,12 @@ void MoveSystem::move(World& world, KeyArray& keyPressed, float& dt) {
     }
 }
 
-void MoveSystem::jump(World& world, KeyArray& keyPressed, float& dt) {
+void MoveSystem::jump(World& world, KeyArray& keys, float& dt) {
     const auto view = world.view<Rigidbody, Jump>();
     for (int id : view) {
         auto& rb = world.get<Rigidbody>(id);
         auto& jump = world.get<Jump>(id);
-        if (keyPressed[W]) {
+        if (keys[W].pressed) {
             rb.yVelocity = -jump.yBurst;
         }
     }

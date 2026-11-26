@@ -17,17 +17,17 @@ void Engine::start(SceneContext& scene) {
 }
 
 void Engine::run() {
-    while (!m_keyPressed[Quit]) {
+    while (!m_keys[Quit].pressed) {
         while(SDL_PollEvent(&m_event) != 0) {
-            InputSystem::input(m_event, m_keyPressed);
+            InputSystem::input(m_event, m_keys);
         }
         m_timer.delta();
-        PhysicsSystem::gravity(m_world, m_keyPressed, m_timer.dt);
-        PhysicsSystem::physicsTick(m_world, m_keyPressed, m_timer.dt);
-        TilemapSystem::checkTilemapCollision(m_world, m_keyPressed, m_timer.dt);
-        PhysicsSystem::constrain(m_world, m_keyPressed, m_timer.dt);
+        PhysicsSystem::gravity(m_world, m_keys, m_timer.dt);
+        PhysicsSystem::physicsTick(m_world, m_keys, m_timer.dt);
+        TilemapSystem::checkTilemapCollision(m_world, m_keys, m_timer.dt);
+        PhysicsSystem::constrain(m_world, m_keys, m_timer.dt);
         for (auto& updateSystem : m_world.systems) {
-            updateSystem(m_world, m_keyPressed, m_timer.dt);
+            updateSystem(m_world, m_keys, m_timer.dt);
         }
         RenderSystem::render(m_world, m_renderer.get());
     }
