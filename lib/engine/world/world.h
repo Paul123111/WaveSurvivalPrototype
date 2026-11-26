@@ -23,7 +23,6 @@ struct World
     void load(SceneContext& scene);
     int createTilemapEntity(int tileSize, std::string tilemapFilename, std::string textureFilename, bool hasCollision);
 
-    // TODO test and refactor systems to use view
     // this is a fairly naive approach, if it causes performance issues it could be optimised
     template <typename... Ts>
     std::vector<int> view() {
@@ -45,6 +44,11 @@ struct World
             result = std::move(next);
         }
         return result;
+    }
+
+    template <typename T>
+    T& get(int entityId) {
+        return entities.get<T>(entityId);
     }
 };
 

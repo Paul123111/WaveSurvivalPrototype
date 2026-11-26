@@ -10,9 +10,9 @@
 #include "SDL3/SDL_log.h"
 
 void TilemapSystem::render(World& world, SDL_Renderer* renderer) {
-    auto* tilemaps = world.entities.getAll<Tilemap>();
-    for (int id : tilemaps->sparseSet.getDenseSet()) {
-        auto tilemap = tilemaps->get(id);
+    const auto view = world.view<Tilemap>();
+    for (int id : view) {
+        auto tilemap = world.get<Tilemap>(id);
         auto* texture = world.textures.get(tilemap.textureId);
         auto tilemapData = world.tilemapDataManager.get(tilemap.tilemapDataId);
 
@@ -69,22 +69,16 @@ int TilemapSystem::positionToTileIndex(Transform& t, Tilemap& tilemap, int w) {
 }
 
 void TilemapSystem::checkTilemapCollision(World& world, KeyArray& keyPressed, float& dt) {
-    auto tilemapVector = world.entities.getAll<Tilemap>();
-    auto* transformVector = world.entities.getAll<Transform>();
-    auto* hitboxVector = world.entities.getAll<Hitbox>();
-    auto* gravityVector = world.entities.getAll<Gravity>();
-    auto* rigidBodyVector = world.entities.getAll<Rigidbody>();
-
-    if (tilemapVector == nullptr) return;
-    for (int tilemapId : tilemapVector->getIds()) {
-        auto& tilemap = tilemapVector->get(tilemapId);
+    const auto tilemapView = world.view<Tilemap>();
+    const auto view = world.view<Transform, Hitbox, Gravity, Rigidbody>();
+    for (int tilemapId : tilemapView) {
+        auto& tilemap = world.get<Tilemap>(tilemapId);
         auto& tilemapData = world.tilemapDataManager.get(tilemap.tilemapDataId);
-
         if (!tilemap.collision) continue;
-        for (int gravityId : gravityVector->getIds()) {
-            Transform& t = transformVector->get(gravityId);
-            Hitbox& h = hitboxVector->get(gravityId);
-            Rigidbody& rb = rigidBodyVector->get(gravityId);
+        for (int id : view) {
+            auto& t = world.get<Transform>(id);
+            auto& h = world.get<Hitbox>(id);
+            auto& rb = world.get<Rigidbody>(id);
 
             const int w = tilemapData.width;
             const int tileIndex = TilemapSystem::positionToTileIndex(t, tilemap, w);

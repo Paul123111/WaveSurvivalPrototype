@@ -5,25 +5,20 @@
 #include "component/gravity.h"
 
 void PhysicsSystem::physicsTick(World& world, KeyArray& keyPressed, float& dt) {
-    auto* transformVector = world.entities.getAll<Transform>();
-    auto* rigidbodyVector = world.entities.getAll<Rigidbody>();
-    if (rigidbodyVector == nullptr) return;
-    for (int id : rigidbodyVector->getIds()) {
-        auto& t = transformVector->get(id);
-        auto& rb = rigidbodyVector->get(id);
+    const auto view = world.view<Transform, Rigidbody>();
+    for (int id : view) {
+        auto& t = world.get<Transform>(id);
+        auto& rb = world.get<Rigidbody>(id);
         t.x += rb.xVelocity * dt;
         t.y += rb.yVelocity * dt;
     }
 }
 
 void PhysicsSystem::gravity(World& world, KeyArray& keyPressed, float& dt) {
-    auto* rigidbodyVector = world.entities.getAll<Rigidbody>();
-    auto* gravityVector = world.entities.getAll<Gravity>();
-
-    if (gravityVector == nullptr) return;
-    for (int id : gravityVector->getIds()) {
-        auto& rb = rigidbodyVector->get(id);
-        auto& g = gravityVector->get(id);
+    const auto view = world.view<Rigidbody, Gravity>();
+    for (int id : view) {
+        auto& rb = world.get<Rigidbody>(id);
+        auto& g = world.get<Gravity>(id);
         // TODO make unit of velocity so that velocity doesnt have to be in the hundreds for everything
         rb.yVelocity += g.acceleration * 10.f * dt;
         if (rb.yVelocity > g.terminalVelocity * 10.f) {
@@ -33,15 +28,11 @@ void PhysicsSystem::gravity(World& world, KeyArray& keyPressed, float& dt) {
 }
 
 void PhysicsSystem::constrain(World& world, KeyArray& keyPressed, float& dt) {
-    auto* transformVector = world.entities.getAll<Transform>();
-    auto* hitboxVector = world.entities.getAll<Hitbox>();
-    auto* constrainVector = world.entities.getAll<Constrain>();
-
-    if (constrainVector == nullptr) return;
-    for (int constrainId : constrainVector->getIds()) {
-        auto& t = transformVector->get(constrainId);
-        auto& c = constrainVector->get(constrainId);
-        auto& h = hitboxVector->get(constrainId);
+    const auto view = world.view<Transform, Hitbox, Constrain>();
+    for (int id : view) {
+        auto& t = world.get<Transform>(id);
+        auto& c = world.get<Constrain>(id);
+        auto& h = world.get<Hitbox>(id);
         // left
         if (t.x < c.minX) {
             t.x = c.minX;

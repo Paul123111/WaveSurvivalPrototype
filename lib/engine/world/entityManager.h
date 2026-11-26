@@ -24,6 +24,12 @@ public:
     }
 
     template <typename T>
+    T& get(int entityId) {
+        assert(pools.find(typeid(T)) != pools.end());
+        return static_cast<ComponentVector<T>*>(pools[typeid(T)])->get(entityId);
+    }
+
+    template <typename T>
     ComponentVector<T>* getAll() {
         if (pools.find(typeid(T)) == pools.end()) {
             return nullptr;

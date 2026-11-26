@@ -7,12 +7,10 @@
 void MoveSystem::move(World& world, KeyArray& keyPressed, float& dt) {
     auto* playerWalkInputVector = world.entities.getAll<PlayerWalkInput>();
     auto* rigidbodyVector = world.entities.getAll<Rigidbody>();
-
-    if (playerWalkInputVector == nullptr) return;
-    for (int id : playerWalkInputVector->sparseSet.getDenseSet()) {
-        auto& playerWalkInput = playerWalkInputVector->get(id);
-        auto& rb = rigidbodyVector->get(id);
-
+    const auto view = world.view<PlayerWalkInput, Rigidbody>();
+    for (int id : view) {
+        auto& playerWalkInput = world.get<PlayerWalkInput>(id);
+        auto& rb = world.get<Rigidbody>(id);
         if (keyPressed[A]) {
             rb.xVelocity = -playerWalkInput.speed;
         } else if (keyPressed[D]) {
@@ -24,16 +22,12 @@ void MoveSystem::move(World& world, KeyArray& keyPressed, float& dt) {
 }
 
 void MoveSystem::jump(World& world, KeyArray& keyPressed, float& dt) {
-    auto* rigidbodyVector = world.entities.getAll<Rigidbody>();
-    auto* jumps = world.entities.getAll<Jump>();
-    auto* gravityList = world.entities.getAll<Gravity>();
-    if (jumps != nullptr) {
-        for (int id : jumps->sparseSet.getDenseSet()) {
-            float& yVelocity = rigidbodyVector->get(id).yVelocity;
-            float& yBurst = jumps->get(id).yBurst;
-            if (keyPressed[W]) {
-                yVelocity = -yBurst;
-            }
+    const auto view = world.view<Rigidbody, Jump>();
+    for (int id : view) {
+        auto& rb = world.get<Rigidbody>(id);
+        auto& jump = world.get<Jump>(id);
+        if (keyPressed[W]) {
+            rb.yVelocity = -jump.yBurst;
         }
     }
 }
