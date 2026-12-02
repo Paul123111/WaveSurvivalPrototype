@@ -26,7 +26,6 @@ private:
     bool running = true;
 
     SDL_Event m_event = SDL_Event();
-    KeyArray m_keys{};
 
     SceneContext m_sceneContext;
     World m_world;
@@ -37,6 +36,9 @@ public:
     void run();
     void close();
     void loadScene(SceneContext& scene);
+
+    std::vector<ActionState> m_actions;
+    BindingTable m_bindings{};
 
     // this is a bit hackish, just for testing
     World& getWorld() {

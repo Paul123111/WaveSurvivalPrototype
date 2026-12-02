@@ -2,6 +2,7 @@
 #include <SDL3/SDL_main.h>
 #include <engine.h>
 
+#include "action.h"
 #include "component/constrain.h"
 #include "component/gravity.h"
 #include "component/hitbox.h"
@@ -14,6 +15,27 @@
 int main(int argc, char *argv[]) {
     // Create game engine
     Engine engine;
+
+    // TODO encapsulate m_bindings/actions in engine
+    // example of how the action binding system could work
+    // none
+    engine.m_actions.emplace_back();
+
+    // jump
+    engine.m_bindings[SDL_SCANCODE_W] = +Action::Jump;
+    engine.m_bindings[SDL_SCANCODE_SPACE] = +Action::Jump;
+    engine.m_bindings[SDL_SCANCODE_UP] = +Action::Jump;
+    engine.m_actions.emplace_back();
+
+    // moveLeft
+    engine.m_bindings[SDL_SCANCODE_A] = +Action::MoveLeft;
+    engine.m_bindings[SDL_SCANCODE_LEFT] = +Action::MoveLeft;
+    engine.m_actions.emplace_back();
+
+    // moveRight
+    engine.m_bindings[SDL_SCANCODE_D] = +Action::MoveRight;
+    engine.m_bindings[SDL_SCANCODE_RIGHT] = +Action::MoveRight;
+    engine.m_actions.emplace_back();
 
     SceneContext testScene = SceneContext{
         {"PrototypeTiles.png", "02-potion.png"},

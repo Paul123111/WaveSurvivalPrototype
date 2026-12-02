@@ -4,7 +4,7 @@
 #include "component/constrain.h"
 #include "component/gravity.h"
 
-void PhysicsSystem::physicsTick(World& world, KeyArray& keys, float& dt) {
+void PhysicsSystem::physicsTick(World& world, std::vector<ActionState>& actions, float& dt) {
     const auto view = world.view<Transform, Rigidbody>();
     for (int id : view) {
         auto& t = world.get<Transform>(id);
@@ -14,7 +14,7 @@ void PhysicsSystem::physicsTick(World& world, KeyArray& keys, float& dt) {
     }
 }
 
-void PhysicsSystem::gravity(World& world, KeyArray& keys, float& dt) {
+void PhysicsSystem::gravity(World& world, std::vector<ActionState>& actions, float& dt) {
     const auto view = world.view<Rigidbody, Gravity>();
     for (int id : view) {
         auto& rb = world.get<Rigidbody>(id);
@@ -27,7 +27,7 @@ void PhysicsSystem::gravity(World& world, KeyArray& keys, float& dt) {
     }
 }
 
-void PhysicsSystem::constrain(World& world, KeyArray& keys, float& dt) {
+void PhysicsSystem::constrain(World& world, std::vector<ActionState>& actions, float& dt) {
     const auto view = world.view<Transform, Hitbox, Constrain>();
     for (int id : view) {
         auto& t = world.get<Transform>(id);

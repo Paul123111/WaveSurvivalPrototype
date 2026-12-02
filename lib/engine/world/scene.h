@@ -10,7 +10,7 @@
 
 struct World;
 
-using System = std::function<void(World&, KeyArray&, float&)>;
+using System = std::function<void(World&, std::vector<ActionState>&, float&)>;
 
 struct EngineEntityData
 {

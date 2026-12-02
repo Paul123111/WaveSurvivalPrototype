@@ -18,14 +18,14 @@ void Engine::start(SceneContext& scene) {
 
 void Engine::run() {
     while (running) {
-        InputSystem::input(m_event, m_keys, running);
+        InputSystem::input(m_event, m_bindings, m_actions, running);
         m_timer.delta();
-        PhysicsSystem::gravity(m_world, m_keys, m_timer.dt);
-        PhysicsSystem::physicsTick(m_world, m_keys, m_timer.dt);
-        TilemapSystem::checkTilemapCollision(m_world, m_keys, m_timer.dt);
-        PhysicsSystem::constrain(m_world, m_keys, m_timer.dt);
+        PhysicsSystem::gravity(m_world, m_actions, m_timer.dt);
+        PhysicsSystem::physicsTick(m_world, m_actions, m_timer.dt);
+        TilemapSystem::checkTilemapCollision(m_world, m_actions, m_timer.dt);
+        PhysicsSystem::constrain(m_world, m_actions, m_timer.dt);
         for (auto& updateSystem : m_world.systems) {
-            updateSystem(m_world, m_keys, m_timer.dt);
+            updateSystem(m_world, m_actions, m_timer.dt);
         }
         RenderSystem::render(m_world, m_renderer.get());
     }
