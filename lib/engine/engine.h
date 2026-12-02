@@ -13,6 +13,7 @@ struct Timer
     Uint64 last = 0;
     Uint64 current = 0;
     float dt = 0.f;
+    const float MAX_DT =  0.1f;
     void delta();
     void init();
 };
@@ -22,6 +23,7 @@ class Engine
 private:
     SDL_Window* m_window = nullptr;
     std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>> m_renderer;
+    bool running = true;
 
     SDL_Event m_event = SDL_Event();
     KeyArray m_keys{};

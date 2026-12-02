@@ -17,10 +17,8 @@ void Engine::start(SceneContext& scene) {
 }
 
 void Engine::run() {
-    while (!m_keys[Quit].pressed) {
-        while(SDL_PollEvent(&m_event) != 0) {
-            InputSystem::input(m_event, m_keys);
-        }
+    while (running) {
+        InputSystem::input(m_event, m_keys, running);
         m_timer.delta();
         PhysicsSystem::gravity(m_world, m_keys, m_timer.dt);
         PhysicsSystem::physicsTick(m_world, m_keys, m_timer.dt);
@@ -52,5 +50,8 @@ void Timer::init() {
 void Timer::delta() {
     current = SDL_GetPerformanceCounter();
     dt = static_cast<float>(current-last) / static_cast<float>(SDL_GetPerformanceFrequency());
+    if (dt > MAX_DT) {
+        dt = MAX_DT;
+    }
     last = current;
 }

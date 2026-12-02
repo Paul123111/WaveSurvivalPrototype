@@ -1,41 +1,20 @@
 #include "inputSystem.h"
 
-void InputSystem::input(SDL_Event& event, KeyArray& keys) {
-    if(event.type == SDL_EVENT_QUIT) {
-        keys[Quit].pressed = true;
-    } else if (event.type == SDL_EVENT_KEY_DOWN) {
-        switch (event.key.key) {
-        case SDLK_W:
-            keys[W].pressed = true;
-            break;
-        case SDLK_A:
-            keys[A].pressed = true;
-            break;
-        case SDLK_S:
-            keys[S].pressed = true;
-            break;
-        case SDLK_D:
-            keys[D].pressed = true;
-            break;
-        default:
-            break;
+// TODO action enum that is on the game side
+
+void InputSystem::input(SDL_Event& event, KeyArray& keys, bool& running) {
+    for (auto& key : keys) {
+        key.pressed = false;
+    }
+    while(SDL_PollEvent(&event)) {
+        if(event.type == SDL_EVENT_QUIT) {
+            running = false;
+        } else if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat) {
+            keys[event.key.scancode].pressed = true;
         }
-    } else if (event.type == SDL_EVENT_KEY_UP) {
-        switch (event.key.key) {
-        case SDLK_W:
-            keys[W].pressed = false;
-            break;
-        case SDLK_A:
-            keys[A].pressed = false;
-            break;
-        case SDLK_S:
-            keys[S].pressed = false;
-            break;
-        case SDLK_D:
-            keys[D].pressed = false;
-            break;
-        default:
-            break;
-        }
+    }
+    const bool* keyArray = SDL_GetKeyboardState(nullptr);
+    for (int i = 0; i < SDL_SCANCODE_COUNT; i++) {
+        keys[i].held = keyArray[i];
     }
 }

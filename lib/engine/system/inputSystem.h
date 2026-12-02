@@ -4,23 +4,17 @@
 #include <array>
 #include "SDL3/SDL_events.h"
 
-enum Key
-{
-    W, A, S, D,
-    Quit,
-    KeyCount
-};
-
 struct KeyState
 {
     bool pressed = false;
+    bool held = false;
 };
 
-using KeyArray = std::array<KeyState, KeyCount>;
+using KeyArray = std::array<KeyState, SDL_SCANCODE_COUNT>;
 
 namespace InputSystem
 {
-    void input(SDL_Event& event, KeyArray& keys);
+    void input(SDL_Event& event, KeyArray& keys, bool& running);
 }
 
 

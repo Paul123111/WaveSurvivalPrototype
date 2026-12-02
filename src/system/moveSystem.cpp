@@ -11,9 +11,9 @@ void MoveSystem::move(World& world, KeyArray& keys, float& dt) {
     for (int id : view) {
         auto& playerWalkInput = world.get<PlayerWalkInput>(id);
         auto& rb = world.get<Rigidbody>(id);
-        if (keys[A].pressed) {
+        if (keys[SDL_SCANCODE_A].held) {
             rb.xVelocity = -playerWalkInput.speed;
-        } else if (keys[D].pressed) {
+        } else if (keys[SDL_SCANCODE_D].held) {
             rb.xVelocity = playerWalkInput.speed;
         } else {
             rb.xVelocity = 0.f;
@@ -26,7 +26,7 @@ void MoveSystem::jump(World& world, KeyArray& keys, float& dt) {
     for (int id : view) {
         auto& rb = world.get<Rigidbody>(id);
         auto& jump = world.get<Jump>(id);
-        if (keys[W].pressed) {
+        if (keys[SDL_SCANCODE_W].pressed) {
             rb.yVelocity = -jump.yBurst;
         }
     }
