@@ -15,13 +15,14 @@ void MoveSystem::move(World& world, std::vector<ActionState>& actions, float& dt
     for (int id : view) {
         auto& playerWalkInput = world.get<PlayerWalkInput>(id);
         auto& rb = world.get<Rigidbody>(id);
+        float currentVelocity = 0.f;
         if (actions[+Action::MoveLeft].held) {
-            rb.xVelocity = -playerWalkInput.speed;
-        } else if (actions[+Action::MoveRight].held) {
-            rb.xVelocity = playerWalkInput.speed;
-        } else {
-            rb.xVelocity = 0.f;
+            currentVelocity -= playerWalkInput.speed;
         }
+        if (actions[+Action::MoveRight].held) {
+            currentVelocity += playerWalkInput.speed;
+        }
+        rb.xVelocity = currentVelocity;
     }
 }
 
