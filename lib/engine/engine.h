@@ -4,7 +4,7 @@
 #include <functional>
 #include <memory>
 #include <SDL3/SDL.h>
-#include "system/InputSystem.h"
+#include "system/InputManager.h"
 #include "world/scene.h"
 #include "world/world.h"
 
@@ -25,9 +25,8 @@ private:
     std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>> m_renderer;
     bool running = true;
 
+    InputManager m_input;
     SDL_Event m_event = SDL_Event();
-    std::vector<ActionState> m_actions;
-    BindingTable m_bindings{};
 
     SceneContext m_sceneContext;
     World m_world;
@@ -39,8 +38,6 @@ public:
     void close();
 
     void loadScene(SceneContext& scene);
-    // TODO some of the systems should become classes themselves that the engine is composed of
-    void setBinding(SDL_Scancode scancode, int action);
 
     // this is a bit hackish, just for testing
     World& getWorld() {

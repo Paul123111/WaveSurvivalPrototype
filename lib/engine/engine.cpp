@@ -18,14 +18,21 @@ void Engine::start(SceneContext& scene) {
 
 void Engine::run() {
     while (running) {
-        InputSystem::input(m_event, m_bindings, m_actions, running);
+        m_input.reset();
+        while(SDL_PollEvent(&m_event)) {
+            if(m_event.type == SDL_EVENT_QUIT) {
+                running = false;
+            }
+            m_input.poll(m_event);
+        }
+        m_input.keyboardState();
         m_timer.delta();
-        PhysicsSystem::gravity(m_world, m_actions, m_timer.dt);
-        PhysicsSystem::physicsTick(m_world, m_actions, m_timer.dt);
-        TilemapSystem::checkTilemapCollision(m_world, m_actions, m_timer.dt);
-        PhysicsSystem::constrain(m_world, m_actions, m_timer.dt);
+        PhysicsSystem::gravity(m_world, m_input.getActions(), m_timer.dt);
+        PhysicsSystem::physicsTick(m_world, m_input.getActions(), m_timer.dt);
+        TilemapSystem::checkTilemapCollision(m_world, m_input.getActions(), m_timer.dt);
+        PhysicsSystem::constrain(m_world, m_input.getActions(), m_timer.dt);
         for (auto& updateSystem : m_world.systems) {
-            updateSystem(m_world, m_actions, m_timer.dt);
+            updateSystem(m_world, m_input.getActions(), m_timer.dt);
         }
         RenderSystem::render(m_world, m_renderer.get());
     }
@@ -40,14 +47,10 @@ void Engine::loadScene(SceneContext& scene) {
         m_world.textures.load(m_renderer.get(), pathName);
     }
     m_world.systems = scene.systems;
-    m_world.load(scene);
-}
-
-void Engine::setBinding(SDL_Scancode scancode, int action) {
-    m_bindings[scancode] = action;
-    if (action >= m_actions.size()) {
-        m_actions.resize(action+1, ActionState());
+    for (const auto& binding : scene.bindings) {
+        m_input.setBinding(binding.scancode, binding.action);
     }
+    m_world.load(scene);
 }
 
 void Timer::init() {

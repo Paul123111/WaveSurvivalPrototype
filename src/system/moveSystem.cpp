@@ -8,9 +8,7 @@
 #include "component/gravity.h"
 #include "component/rigidbody.h"
 
-void MoveSystem::move(World& world, std::vector<ActionState>& actions, float& dt) {
-    auto* playerWalkInputVector = world.entities.getAll<PlayerWalkInput>();
-    auto* rigidbodyVector = world.entities.getAll<Rigidbody>();
+void MoveSystem::move(World& world, const std::vector<ActionState>& actions, const float& dt) {
     const auto view = world.view<PlayerWalkInput, Rigidbody>();
     for (int id : view) {
         auto& playerWalkInput = world.get<PlayerWalkInput>(id);
@@ -26,7 +24,7 @@ void MoveSystem::move(World& world, std::vector<ActionState>& actions, float& dt
     }
 }
 
-void MoveSystem::jump(World& world, std::vector<ActionState>& actions, float& dt) {
+void MoveSystem::jump(World& world, const std::vector<ActionState>& actions, const float& dt) {
     const auto view = world.view<Rigidbody, Jump>();
     for (int id : view) {
         auto& rb = world.get<Rigidbody>(id);

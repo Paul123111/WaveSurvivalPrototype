@@ -68,7 +68,7 @@ int TilemapSystem::positionToTileIndex(Transform& t, Tilemap& tilemap, int w) {
     return xTile + (yTile * w);
 }
 
-void TilemapSystem::checkTilemapCollision(World& world, std::vector<ActionState>& actions, float& dt) {
+void TilemapSystem::checkTilemapCollision(World& world, const std::vector<ActionState>& actions, const float& dt) {
     const auto tilemapView = world.view<Tilemap>();
     const auto view = world.view<Transform, Hitbox, Gravity, Rigidbody>();
     for (int tilemapId : tilemapView) {

@@ -5,8 +5,8 @@
 
 namespace MoveSystem
 {
-    void move(World& world, std::vector<ActionState>& actions, float& dt);
-    void jump(World& world, std::vector<ActionState>& actions, float& dt);
+    void move(World& world, const std::vector<ActionState>& actions, const float& dt);
+    void jump(World& world, const std::vector<ActionState>& actions, const float& dt);
 }
 
 

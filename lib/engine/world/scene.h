@@ -3,14 +3,14 @@
 
 #include <string>
 #include <vector>
-#include "../system/inputSystem.h"
+#include "../system/inputManager.h"
 
 // TODO maybe a way to serialise JSON or YAML files into a SceneContext
 // just values for the engine level fields, such as transform, sprite etc
 
 struct World;
 
-using System = std::function<void(World&, std::vector<ActionState>&, float&)>;
+using System = std::function<void(World&, const std::vector<ActionState>&, const float&)>;
 
 struct EngineEntityData
 {
@@ -23,11 +23,18 @@ struct EngineEntityData
     float textureRectH = 0.f;
 };
 
+struct InputBinding
+{
+    SDL_Scancode scancode;
+    int action;
+};
+
 struct SceneContext
 {
     std::vector<std::string> textures;
     std::vector<EngineEntityData> entities;
     std::vector<System> systems;
+    std::vector<InputBinding> bindings;
 };
 
 #endif //WAVESURVIVALPROTOTYPE_SCENE_H

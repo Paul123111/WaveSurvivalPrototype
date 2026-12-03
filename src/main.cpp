@@ -9,25 +9,11 @@
 #include "component/jump.h"
 #include "component/playerWalkInput.h"
 #include "component/rigidbody.h"
-#include "component/transform.h"
 #include "system/moveSystem.h"
 
 int main(int argc, char *argv[]) {
     // Create game engine
     Engine engine;
-
-    // jump
-    engine.setBinding(SDL_SCANCODE_W, +Action::Jump);
-    engine.setBinding(SDL_SCANCODE_SPACE, +Action::Jump);
-    engine.setBinding(SDL_SCANCODE_W, +Action::Jump);
-
-    // moveLeft
-    engine.setBinding(SDL_SCANCODE_A, +Action::MoveLeft);
-    engine.setBinding(SDL_SCANCODE_LEFT, +Action::MoveLeft);
-
-    // moveRight
-    engine.setBinding(SDL_SCANCODE_D, +Action::MoveRight);
-    engine.setBinding(SDL_SCANCODE_RIGHT, +Action::MoveRight);
 
     SceneContext testScene = SceneContext{
         {"PrototypeTiles.png", "02-potion.png"},
@@ -37,6 +23,15 @@ int main(int argc, char *argv[]) {
         {
             MoveSystem::jump,
             MoveSystem::move,
+        },
+        {
+            {SDL_SCANCODE_W, +Action::Jump},
+            {SDL_SCANCODE_SPACE, +Action::Jump},
+            {SDL_SCANCODE_UP, +Action::Jump},
+            {SDL_SCANCODE_A, +Action::MoveLeft},
+            {SDL_SCANCODE_LEFT, +Action::MoveLeft},
+            {SDL_SCANCODE_D, +Action::MoveRight},
+            {SDL_SCANCODE_RIGHT, +Action::MoveRight},
         }
     };
 

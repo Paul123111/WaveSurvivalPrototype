@@ -10,7 +10,7 @@ namespace TilemapSystem
     int checkTile(std::vector<int> tiles, int index);
     std::vector<int> getTilesInRadius(int index, int w, int radius);
     int positionToTileIndex(Transform& t, Tilemap& tilemap, int w);
-    void checkTilemapCollision(World& world, std::vector<ActionState>& actions, float& dt);
+    void checkTilemapCollision(World& world, const std::vector<ActionState>& actions, const float& dt);
 }
 
 #endif //WAVESURVIVALPROTOTYPE_TILEMAPSYSTEM_H

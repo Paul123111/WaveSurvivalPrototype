@@ -11,8 +11,8 @@ add_library(lib_engine STATIC
         resource/textureManager.h
         component/sprite.h
         component/transform.h
-        system/InputSystem.cpp
-        system/InputSystem.h
+        system/inputManager.cpp
+        system/inputManager.h
         component/tilemap.h
         system/tilemapSystem.cpp
         system/tilemapSystem.h
