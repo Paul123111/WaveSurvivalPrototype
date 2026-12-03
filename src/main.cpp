@@ -16,26 +16,18 @@ int main(int argc, char *argv[]) {
     // Create game engine
     Engine engine;
 
-    // TODO encapsulate m_bindings/actions in engine
-    // example of how the action binding system could work
-    // none
-    engine.m_actions.emplace_back();
-
     // jump
-    engine.m_bindings[SDL_SCANCODE_W] = +Action::Jump;
-    engine.m_bindings[SDL_SCANCODE_SPACE] = +Action::Jump;
-    engine.m_bindings[SDL_SCANCODE_UP] = +Action::Jump;
-    engine.m_actions.emplace_back();
+    engine.setBinding(SDL_SCANCODE_W, +Action::Jump);
+    engine.setBinding(SDL_SCANCODE_SPACE, +Action::Jump);
+    engine.setBinding(SDL_SCANCODE_W, +Action::Jump);
 
     // moveLeft
-    engine.m_bindings[SDL_SCANCODE_A] = +Action::MoveLeft;
-    engine.m_bindings[SDL_SCANCODE_LEFT] = +Action::MoveLeft;
-    engine.m_actions.emplace_back();
+    engine.setBinding(SDL_SCANCODE_A, +Action::MoveLeft);
+    engine.setBinding(SDL_SCANCODE_LEFT, +Action::MoveLeft);
 
     // moveRight
-    engine.m_bindings[SDL_SCANCODE_D] = +Action::MoveRight;
-    engine.m_bindings[SDL_SCANCODE_RIGHT] = +Action::MoveRight;
-    engine.m_actions.emplace_back();
+    engine.setBinding(SDL_SCANCODE_D, +Action::MoveRight);
+    engine.setBinding(SDL_SCANCODE_RIGHT, +Action::MoveRight);
 
     SceneContext testScene = SceneContext{
         {"PrototypeTiles.png", "02-potion.png"},

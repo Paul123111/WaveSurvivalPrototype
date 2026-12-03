@@ -43,6 +43,13 @@ void Engine::loadScene(SceneContext& scene) {
     m_world.load(scene);
 }
 
+void Engine::setBinding(SDL_Scancode scancode, int action) {
+    m_bindings[scancode] = action;
+    if (action >= m_actions.size()) {
+        m_actions.resize(action+1, ActionState());
+    }
+}
+
 void Timer::init() {
     last = SDL_GetPerformanceCounter();
 }

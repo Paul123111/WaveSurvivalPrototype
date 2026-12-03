@@ -26,6 +26,8 @@ private:
     bool running = true;
 
     SDL_Event m_event = SDL_Event();
+    std::vector<ActionState> m_actions;
+    BindingTable m_bindings{};
 
     SceneContext m_sceneContext;
     World m_world;
@@ -35,10 +37,10 @@ public:
     void start(SceneContext& scene);
     void run();
     void close();
-    void loadScene(SceneContext& scene);
 
-    std::vector<ActionState> m_actions;
-    BindingTable m_bindings{};
+    void loadScene(SceneContext& scene);
+    // TODO some of the systems should become classes themselves that the engine is composed of
+    void setBinding(SDL_Scancode scancode, int action);
 
     // this is a bit hackish, just for testing
     World& getWorld() {
