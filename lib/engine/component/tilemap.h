@@ -19,7 +19,6 @@ struct Tilemap
     int tilemapDataId = 0;
     int textureId = 0;
     bool collision = false;
-
 };
 
 // TilemapData is a component

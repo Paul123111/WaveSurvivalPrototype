@@ -39,7 +39,9 @@ public:
 
     template <typename T>
     std::vector<int> getIds() {
-        assert(pools.find(typeid(T)) != pools.end());
+        if (pools.find(typeid(T)) == pools.end()) {
+            return std::vector<int>{};
+        }
         return static_cast<ComponentVector<T>*>(pools[typeid(T)])->sparseSet.getDenseSet();
     }
 

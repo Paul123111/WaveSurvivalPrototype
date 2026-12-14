@@ -23,20 +23,17 @@ class Engine
 private:
     SDL_Window* m_window = nullptr;
     std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>> m_renderer;
+    SDL_Event m_event = SDL_Event();
     bool running = true;
 
+    Timer m_timer;
     InputManager m_input;
-    SDL_Event m_event = SDL_Event();
-
     SceneContext m_sceneContext;
     World m_world;
-
-    Timer m_timer;
 public:
     void start(SceneContext& scene);
     void run();
     void close();
-
     void loadScene(SceneContext& scene);
 
     // this is a bit hackish, just for testing

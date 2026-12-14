@@ -1,0 +1,78 @@
+#textures:
+#  - filename: "PrototypeTiles.png"
+#  - filename: "02-potion.png"
+#entities:
+#  - player:
+#      transform:
+#        x: 100.f
+#        y: 100.f
+#      sprite:
+#        filename: "PrototypeTiles.png"
+#        rectX: 96
+#        rectY: 96
+#        rectW: 32
+#        rectH: 32
+#      rigidbody:
+#      playerWalkInput:
+#        speed: 300
+#      gravity:
+#        acceleration: 100
+#        terminalVelocity: 200
+#      jump:
+#        yBurst: 800
+#      hitbox:
+#        width: 32
+#        height: 32
+#      constrain:
+#        minX: 0
+#        minY: -200
+#        maxX: 800
+#        maxY: 520
+#  - bigTilemap:
+#      transform:
+#        x: 0.f
+#        y: 0.f
+#      tilemap:
+#        tileSize: 32
+#        tilemapFilename: "testTilemap.png"
+#        textureFilename: "PrototypeTiles.png"
+#        collision: true
+#  - mediumTilemap:
+#      transform:
+#        x: 0.f
+#        y: 0.f
+#      tilemap:
+#        tileSize: 16
+#        tilemapFilename: "testTilemap.png"
+#        textureFilename: "PrototypeTiles.png"
+#        collision: true
+#  - smallTilemap:
+#      transform:
+#        x: 0.f
+#        y: 0.f
+#      tilemap:
+#        tileSize: 8
+#        tilemapFilename: "testTilemap.png"
+#        textureFilename: "PrototypeTiles.png"
+#        collision: true
+#
+#
+## maybe do something like
+## usingTypes<Ts...> which defines a map of types?
+## get rid of SceneContext
+## instead load from a file
+## like have
+#
+#  {
+#    MoveSystem::jump,
+#    MoveSystem::move,
+#  },
+#  {
+#    {SDL_SCANCODE_W, +Action::Jump},
+#    {SDL_SCANCODE_SPACE, +Action::Jump},
+#    {SDL_SCANCODE_UP, +Action::Jump},
+#    {SDL_SCANCODE_A, +Action::MoveLeft},
+#    {SDL_SCANCODE_LEFT, +Action::MoveLeft},
+#    {SDL_SCANCODE_D, +Action::MoveRight},
+#    {SDL_SCANCODE_RIGHT, +Action::MoveRight},
+#  }
