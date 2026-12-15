@@ -10,10 +10,8 @@ struct Moveable;
 namespace PhysicsSystem
 {
     void physicsTick(World& world, const std::vector<ActionState>& actions, const float& dt);
-
     void gravity(World& world, const std::vector<ActionState>& actions, const float& dt);
     void constrain(World& world, const std::vector<ActionState>& actions, const float& dt);
-
     void checkHitboxCollision(Transform& t, Hitbox& h, Transform& otherT, Hitbox& otherH, Rigidbody& m);
 }
 

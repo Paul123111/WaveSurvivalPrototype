@@ -4,6 +4,8 @@
 #include "SDL3/SDL_render.h"
 #include "world/world.h"
 
+// TODO move render to rendersystem
+// TODO make tilemaps be affected by transform
 namespace TilemapSystem
 {
     void render(World& world, SDL_Renderer* renderer);

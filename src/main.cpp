@@ -10,6 +10,8 @@
 #include "component/playerWalkInput.h"
 #include "component/rigidbody.h"
 #include "system/moveSystem.h"
+#include "system/physicsSystem.h"
+#include "system/tilemapSystem.h"
 
 int main(int argc, char *argv[]) {
     // Create game engine
@@ -21,6 +23,10 @@ int main(int argc, char *argv[]) {
         {100.f, 100.f, "PrototypeTiles.png", 96.f, 96.f, 32.f, 32.f},
         },
         {
+            PhysicsSystem::gravity,
+            PhysicsSystem::physicsTick,
+            TilemapSystem::checkTilemapCollision,
+            PhysicsSystem::constrain,
             MoveSystem::jump,
             MoveSystem::move,
         },
@@ -43,7 +49,8 @@ int main(int argc, char *argv[]) {
     engine.getWorld().entities.add<Constrain>(0, 0.f, -200.f, 800.f, 520.f);
 
     // Setup and run game engine
-    engine.start(testScene);
+    engine.start();
+    engine.loadScene(testScene);
     engine.getWorld().createTilemapEntity(8, "testTilemap.png", "PrototypeTiles.png", true);
     engine.getWorld().createTilemapEntity(16, "testTilemap.png", "PrototypeTiles.png", true);
     engine.getWorld().createTilemapEntity(32, "testTilemap.png", "PrototypeTiles.png", true);

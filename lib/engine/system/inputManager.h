@@ -12,18 +12,16 @@ struct ActionState
     bool held = false;
 };
 
-using BindingTable = std::array<int, SDL_SCANCODE_COUNT>; // scancodes to actions
-
 class InputManager
 {
 private:
-    std::vector<ActionState> m_actions;
-    BindingTable m_bindings{};
+    std::vector<ActionState> m_actions = std::vector{ActionState()};
+    std::array<int, SDL_SCANCODE_COUNT> m_bindings{};
 public:
     void reset();
     void poll(SDL_Event& event);
     void keyboardState();
-    void setBinding(SDL_Scancode scancode, int action);
+    void setBinding(SDL_Scancode scancode, int action); // TODO have map of string to scancodes to decouple sdl from game logic
     std::vector<ActionState> getActions() const;
 };
 

@@ -5,7 +5,7 @@
 #include "system/RenderSystem.h"
 #include "system/tilemapSystem.h"
 
-void Engine::start(SceneContext& scene) {
+void Engine::start() {
     SDL_Init(SDL_INIT_VIDEO);
     m_window = SDL_CreateWindow("WaveSurvivalPrototype", 800, 512, 0);
     m_renderer = std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>>(
@@ -13,29 +13,36 @@ void Engine::start(SceneContext& scene) {
             SDL_DestroyRenderer
     );
     m_timer.init();
-    loadScene(scene);
 }
 
 void Engine::run() {
-    while (running) {
-        m_input.reset();
-        while(SDL_PollEvent(&m_event)) {
-            if(m_event.type == SDL_EVENT_QUIT) {
-                running = false;
-            }
-            m_input.poll(m_event);
-        }
-        m_input.keyboardState();
-        m_timer.delta();
-        PhysicsSystem::gravity(m_world, m_input.getActions(), m_timer.dt);
-        PhysicsSystem::physicsTick(m_world, m_input.getActions(), m_timer.dt);
-        TilemapSystem::checkTilemapCollision(m_world, m_input.getActions(), m_timer.dt);
-        PhysicsSystem::constrain(m_world, m_input.getActions(), m_timer.dt);
-        for (auto& updateSystem : m_world.systems) {
-            updateSystem(m_world, m_input.getActions(), m_timer.dt);
-        }
-        RenderSystem::render(m_world, m_renderer.get());
+    while (m_running) {
+        input();
+        update();
+        render();
     }
+}
+
+void Engine::input() {
+    m_input.reset();
+    while(SDL_PollEvent(&m_event)) {
+        if(m_event.type == SDL_EVENT_QUIT) {
+            m_running = false;
+        }
+        m_input.poll(m_event);
+    }
+    m_input.keyboardState();
+}
+
+void Engine::update() {
+    const float dt = m_timer.calculateDeltaTime();
+    for (auto& updateSystem : m_world.systems) {
+        updateSystem(m_world, m_input.getActions(), dt);
+    }
+}
+
+void Engine::render() {
+    RenderSystem::render(m_world, m_renderer.get());
 }
 
 void Engine::close() {
@@ -53,15 +60,3 @@ void Engine::loadScene(SceneContext& scene) {
     m_world.load(scene);
 }
 
-void Timer::init() {
-    last = SDL_GetPerformanceCounter();
-}
-
-void Timer::delta() {
-    current = SDL_GetPerformanceCounter();
-    dt = static_cast<float>(current-last) / static_cast<float>(SDL_GetPerformanceFrequency());
-    if (dt > MAX_DT) {
-        dt = MAX_DT;
-    }
-    last = current;
-}

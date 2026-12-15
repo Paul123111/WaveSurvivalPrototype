@@ -7,10 +7,6 @@
 #include "scene.h"
 #include "resource/tilemapDataManager.h"
 
-// TODO later on i may need a persistent set that stays even when changing scenes
-// TODO view method
-// so that every entity id with a specific set of components can be fetched
-
 struct World
 {
     EntityManager entities;
@@ -23,7 +19,6 @@ struct World
     void load(SceneContext& scene);
     int createTilemapEntity(int tileSize, std::string tilemapFilename, std::string textureFilename, bool hasCollision);
 
-    // this is a fairly naive approach, if it causes performance issues it could be optimised
     template <typename... Ts>
     std::vector<int> view() {
         std::vector<std::vector<int>> idVectors;
