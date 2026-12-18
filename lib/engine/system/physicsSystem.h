@@ -3,16 +3,18 @@
 #include "component/hitbox.h"
 #include "component/rigidbody.h"
 #include "component/transform.h"
-#include "world/world.h"
+#include "resource/tilemapDataManager.h"
+#include "world/entityManager.h"
 
 struct Moveable;
 
 namespace PhysicsSystem
 {
-    void physicsTick(World& world, const std::vector<ActionState>& actions, const float& dt);
-    void gravity(World& world, const std::vector<ActionState>& actions, const float& dt);
-    void constrain(World& world, const std::vector<ActionState>& actions, const float& dt);
+    void physicsTick(EntityManager& ents, const float& dt);
+    void gravity(EntityManager& ents, const float& dt);
+    void constrain(EntityManager& ents);
     void checkHitboxCollision(Transform& t, Hitbox& h, Transform& otherT, Hitbox& otherH, Rigidbody& m);
+    void checkTilemapCollision(EntityManager& ents, TilemapDataManager& tilemaps);
 }
 
 #endif //WAVESURVIVALPROTOTYPE_PHYSICSSYSTEM_H

@@ -9,6 +9,7 @@
 #include "component/jump.h"
 #include "component/playerWalkInput.h"
 #include "component/rigidbody.h"
+#include "component/sprite.h"
 #include "system/moveSystem.h"
 #include "system/physicsSystem.h"
 #include "system/tilemapSystem.h"
@@ -19,14 +20,8 @@ int main(int argc, char *argv[]) {
 
     SceneContext testScene = SceneContext{
         {"PrototypeTiles.png", "02-potion.png"},
+        {},
         {
-        {100.f, 100.f, "PrototypeTiles.png", 96.f, 96.f, 32.f, 32.f},
-        },
-        {
-            PhysicsSystem::gravity,
-            PhysicsSystem::physicsTick,
-            TilemapSystem::checkTilemapCollision,
-            PhysicsSystem::constrain,
             MoveSystem::jump,
             MoveSystem::move,
         },
@@ -41,19 +36,26 @@ int main(int argc, char *argv[]) {
         }
     };
 
-    engine.getWorld().entities.add<Rigidbody>(0);
-    engine.getWorld().entities.add<PlayerWalkInput>(0, 300.f);
-    engine.getWorld().entities.add<Gravity>(0, 100.f, 200.f);
-    engine.getWorld().entities.add<Jump>(0, 800.f);
-    engine.getWorld().entities.add<Hitbox>(0, 32.f, 32.f);
-    engine.getWorld().entities.add<Constrain>(0, 0.f, -200.f, 800.f, 520.f);
-
     // Setup and run game engine
     engine.start();
     engine.loadScene(testScene);
-    engine.getWorld().createTilemapEntity(8, "testTilemap.png", "PrototypeTiles.png", true);
-    engine.getWorld().createTilemapEntity(16, "testTilemap.png", "PrototypeTiles.png", true);
-    engine.getWorld().createTilemapEntity(32, "testTilemap.png", "PrototypeTiles.png", true);
+    auto& ents = engine.ents();
+    ents.add<Transform>(0, 100.f, 100.f);
+    int textureId = engine.textures().getId("PrototypeTiles.png");
+    ents.add<Sprite>(0, textureId, 96.f, 96.f, 32.f, 32.f);
+    ents.add<Transform>(0, 100.f, 100.f);
+    ents.add<Rigidbody>(0);
+    ents.add<PlayerWalkInput>(0, 300.f);
+    ents.add<Gravity>(0, 100.f, 200.f);
+    ents.add<Jump>(0, 800.f);
+    ents.add<Hitbox>(0, 32.f, 32.f);
+    ents.add<Constrain>(0, 0.f, -200.f, 800.f, 520.f);
+
+    // ents.addEntity<Transform>(1, 0.f, 0.f)
+    int tilemapDataId = engine.tilemaps().load("testTilemap.png");
+    ents.add<Tilemap>(1, 8.f, tilemapDataId, textureId, true);
+    ents.add<Tilemap>(2, 16.f, tilemapDataId, textureId, true);
+    ents.add<Tilemap>(3, 32.f, tilemapDataId, textureId, true);
     engine.run();
 
     // End program

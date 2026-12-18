@@ -1,12 +1,10 @@
 add_library(lib_engine STATIC
         world/scene.h
-        world/world.h
-        world/world.cpp
         world/entityManager.h
         engine.cpp
         engine.h
-        system/RenderSystem.cpp
-        system/RenderSystem.h
+        system/renderer.cpp
+        system/renderer.h
         resource/textureManager.cpp
         resource/textureManager.h
         component/sprite.h

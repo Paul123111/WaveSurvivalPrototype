@@ -1,12 +1,14 @@
 #ifndef WAVESURVIVALPROTOTYPE_MOVESYSTEM_H
 #define WAVESURVIVALPROTOTYPE_MOVESYSTEM_H
 
-#include "world/world.h"
+#include <vector>
+#include "system/InputManager.h"
+#include "world/entityManager.h"
 
 namespace MoveSystem
 {
-    void move(World& world, const std::vector<ActionState>& actions, const float& dt);
-    void jump(World& world, const std::vector<ActionState>& actions, const float& dt);
+    void move(EntityManager& ents, const std::vector<ActionState>& actions, const float& dt);
+    void jump(EntityManager& ents, const std::vector<ActionState>& actions, const float& dt);
 }
 
 

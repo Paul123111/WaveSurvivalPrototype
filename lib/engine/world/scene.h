@@ -3,6 +3,8 @@
 
 #include <string>
 #include <vector>
+
+#include "entityManager.h"
 #include "../system/inputManager.h"
 
 // TODO maybe a way to serialise JSON or YAML files into a SceneContext
@@ -10,7 +12,7 @@
 
 struct World;
 
-using System = std::function<void(World&, const std::vector<ActionState>&, const float&)>;
+using System = std::function<void(EntityManager& ents, const std::vector<ActionState>& actions, const float& dt)>;
 
 struct EngineEntityData
 {

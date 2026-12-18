@@ -5,9 +5,12 @@
 #include <memory>
 #include <SDL3/SDL.h>
 #include "timer.h"
+#include "resource/textureManager.h"
+#include "resource/tilemapDataManager.h"
 #include "system/InputManager.h"
+#include "world/entityManager.h"
 #include "world/scene.h"
-#include "world/world.h"
+
 
 class Engine
 {
@@ -18,8 +21,10 @@ private:
     bool m_running = true;
     Timer m_timer;
     InputManager m_input;
-    SceneContext m_sceneContext;
-    World m_world;
+    EntityManager m_ents;
+    TextureManager m_textures;
+    TilemapDataManager m_tilemaps;
+    std::vector<System> m_systems;
     void input();
     void update();
     void render();
@@ -28,9 +33,15 @@ public:
     void run();
     void close();
     void loadScene(SceneContext& scene);
-    // this is a bit hackish, just for testing
-    World& getWorld() {
-        return m_world;
+    // these are temporary, the scene management will eventually take care of these without needing to access these
+    EntityManager& ents() {
+        return m_ents;
+    }
+    TextureManager& textures() {
+        return m_textures;
+    }
+    TilemapDataManager& tilemaps() {
+        return m_tilemaps;
     }
 };
 

@@ -1,6 +1,7 @@
 #ifndef WAVESURVIVALPROTOTYPE_ENTITYMANAGER_H
 #define WAVESURVIVALPROTOTYPE_ENTITYMANAGER_H
 
+#include <algorithm>
 #include <functional>
 #include <typeindex>
 #include "ecs.h"
@@ -49,6 +50,28 @@ public:
     int addEntity(Args&&... args) {
         add<T>(m_nextId, std::forward<Args>(args)...);
         return m_nextId++;
+    }
+
+    template <typename... Ts>
+    std::vector<int> view() {
+        std::vector<std::vector<int>> idVectors;
+        // create a vector of vectors from every component type given to view
+        (idVectors.push_back(std::move(getIds<Ts>())), ...);
+        // std::set_intersection requires sorted vectors
+        for (auto & ids : idVectors) {
+            std::sort(ids.begin(), ids.end());
+        }
+        // calculate the result from the vector of vectors
+        std::vector<int> result;
+        if (sizeof...(Ts) != 0) {
+            result = idVectors[0];
+        }
+        for (int i = 1; i < idVectors.size(); i++) {
+            std::vector<int> next;
+            std::set_intersection(result.begin(), result.end(), idVectors[i].begin(), idVectors[i].end(), std::back_inserter(next));
+            result = std::move(next);
+        }
+        return result;
     }
 };
 

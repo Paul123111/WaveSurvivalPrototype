@@ -1,16 +1,16 @@
 #include "engine.h"
-#include <SDL3/SDL.h>
 
+#include <memory>
+#include <SDL3/SDL.h>
 #include "system/physicsSystem.h"
-#include "system/RenderSystem.h"
-#include "system/tilemapSystem.h"
+#include "system/renderer.h"
 
 void Engine::start() {
     SDL_Init(SDL_INIT_VIDEO);
     m_window = SDL_CreateWindow("WaveSurvivalPrototype", 800, 512, 0);
     m_renderer = std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>>(
-            SDL_CreateRenderer(m_window, nullptr),
-            SDL_DestroyRenderer
+    SDL_CreateRenderer(m_window, nullptr),
+    SDL_DestroyRenderer
     );
     m_timer.init();
 }
@@ -36,13 +36,20 @@ void Engine::input() {
 
 void Engine::update() {
     const float dt = m_timer.calculateDeltaTime();
-    for (auto& updateSystem : m_world.systems) {
-        updateSystem(m_world, m_input.getActions(), dt);
+    PhysicsSystem::gravity(m_ents, dt),
+    PhysicsSystem::physicsTick(m_ents, dt);
+    PhysicsSystem::checkTilemapCollision(m_ents, m_tilemaps);
+    PhysicsSystem::constrain(m_ents);
+    for (auto& updateSystem : m_systems) {
+        updateSystem(m_ents, m_input.getActions(), dt);
     }
 }
 
 void Engine::render() {
-    RenderSystem::render(m_world, m_renderer.get());
+    Renderer::drawBackground(m_renderer.get());
+    Renderer::drawTilemaps(m_renderer.get(), m_ents, m_textures, m_tilemaps);
+    Renderer::drawSprites(m_renderer.get(), m_ents, m_textures);
+    Renderer::render(m_renderer.get());
 }
 
 void Engine::close() {
@@ -51,12 +58,11 @@ void Engine::close() {
 
 void Engine::loadScene(SceneContext& scene) {
     for (const std::string& pathName : scene.textures) {
-        m_world.textures.load(m_renderer.get(), pathName);
+        m_textures.load(m_renderer.get(), pathName);
     }
-    m_world.systems = scene.systems;
+    m_systems = scene.systems;
     for (const auto& binding : scene.bindings) {
         m_input.setBinding(binding.scancode, binding.action);
     }
-    m_world.load(scene);
 }
 
