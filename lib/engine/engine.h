@@ -21,7 +21,6 @@ private:
     bool m_running = true;
     Timer m_timer;
     InputManager m_input;
-    EntityManager m_ents;
     TextureManager m_textures;
     TilemapDataManager m_tilemaps;
     std::vector<System> m_systems;
@@ -33,16 +32,7 @@ public:
     void run();
     void close();
     void loadScene(SceneContext& scene);
-    // these are temporary, the scene management will eventually take care of these without needing to access these
-    EntityManager& ents() {
-        return m_ents;
-    }
-    TextureManager& textures() {
-        return m_textures;
-    }
-    TilemapDataManager& tilemaps() {
-        return m_tilemaps;
-    }
+    EntityManager ents = EntityManager(m_textures, m_tilemaps);
 };
 
 #endif //WAVESURVIVALPROTOTYPE_ENGINE_H

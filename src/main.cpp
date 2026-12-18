@@ -39,25 +39,25 @@ int main(int argc, char *argv[]) {
     // Setup and run game engine
     engine.start();
     engine.loadScene(testScene);
-    auto& ents = engine.ents();
-    ents.add<Transform>(0, 100.f, 100.f);
-    int textureId = engine.textures().getId("PrototypeTiles.png");
-    ents.add<Sprite>(0, textureId, 96.f, 96.f, 32.f, 32.f);
-    ents.add<Transform>(0, 100.f, 100.f);
-    ents.add<Rigidbody>(0);
-    ents.add<PlayerWalkInput>(0, 300.f);
-    ents.add<Gravity>(0, 100.f, 200.f);
-    ents.add<Jump>(0, 800.f);
-    ents.add<Hitbox>(0, 32.f, 32.f);
-    ents.add<Constrain>(0, 0.f, -200.f, 800.f, 520.f);
+    auto& ents = engine.ents;
+    // Creating player
+    int entityId = ents.createEntity(100.f, 100.f);
+    ents.addSprite(entityId, "PrototypeTiles.png", 96.f, 96.f, 32.f, 32.f);
+    ents.add<Rigidbody>(entityId);
+    ents.add<PlayerWalkInput>(entityId, 300.f);
+    ents.add<Gravity>(entityId, 100.f, 200.f);
+    ents.add<Jump>(entityId, 800.f);
+    ents.add<Hitbox>(entityId, 32.f, 32.f);
+    ents.add<Constrain>(entityId, 0.f, -200.f, 800.f, 520.f);
+    // Creating tilemaps
+    entityId = ents.createEntity(0.f, 0.f);
+    ents.addTilemap(entityId, "testTilemap.png", "PrototypeTiles.png", 8.f, true);
+    entityId = ents.createEntity(0.f, 0.f);
+    ents.addTilemap(entityId, "testTilemap.png", "PrototypeTiles.png", 16.f, true);
+    entityId = ents.createEntity(0.f, 0.f);
+    ents.addTilemap(entityId, "testTilemap.png", "PrototypeTiles.png", 32.f, true);
 
-    // ents.addEntity<Transform>(1, 0.f, 0.f)
-    int tilemapDataId = engine.tilemaps().load("testTilemap.png");
-    ents.add<Tilemap>(1, 8.f, tilemapDataId, textureId, true);
-    ents.add<Tilemap>(2, 16.f, tilemapDataId, textureId, true);
-    ents.add<Tilemap>(3, 32.f, tilemapDataId, textureId, true);
     engine.run();
-
     // End program
     engine.close();
     return 0;

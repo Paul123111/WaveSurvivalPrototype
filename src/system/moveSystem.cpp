@@ -1,12 +1,9 @@
 #include "moveSystem.h"
-
-#include <sys/stat.h>
-
 #include "../action.h"
 #include "../component/jump.h"
 #include "../component/playerWalkInput.h"
-#include "component/gravity.h"
 #include "component/rigidbody.h"
+#include "world/entityManager.h"
 
 void MoveSystem::move(EntityManager& ents, const std::vector<ActionState>& actions, const float& dt) {
     const auto view = ents.view<PlayerWalkInput, Rigidbody>();

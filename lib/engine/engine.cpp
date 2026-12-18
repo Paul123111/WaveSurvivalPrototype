@@ -36,19 +36,19 @@ void Engine::input() {
 
 void Engine::update() {
     const float dt = m_timer.calculateDeltaTime();
-    PhysicsSystem::gravity(m_ents, dt),
-    PhysicsSystem::physicsTick(m_ents, dt);
-    PhysicsSystem::checkTilemapCollision(m_ents, m_tilemaps);
-    PhysicsSystem::constrain(m_ents);
+    PhysicsSystem::gravity(ents, dt),
+    PhysicsSystem::physicsTick(ents, dt);
+    PhysicsSystem::checkTilemapCollision(ents, m_tilemaps);
+    PhysicsSystem::constrain(ents);
     for (auto& updateSystem : m_systems) {
-        updateSystem(m_ents, m_input.getActions(), dt);
+        updateSystem(ents, m_input.getActions(), dt);
     }
 }
 
 void Engine::render() {
     Renderer::drawBackground(m_renderer.get());
-    Renderer::drawTilemaps(m_renderer.get(), m_ents, m_textures, m_tilemaps);
-    Renderer::drawSprites(m_renderer.get(), m_ents, m_textures);
+    Renderer::drawTilemaps(m_renderer.get(), ents, m_textures, m_tilemaps);
+    Renderer::drawSprites(m_renderer.get(), ents, m_textures);
     Renderer::render(m_renderer.get());
 }
 

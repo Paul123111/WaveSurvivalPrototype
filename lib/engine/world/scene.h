@@ -4,13 +4,13 @@
 #include <string>
 #include <vector>
 
-#include "entityManager.h"
+#include "entityList.h"
 #include "../system/inputManager.h"
 
 // TODO maybe a way to serialise JSON or YAML files into a SceneContext
 // just values for the engine level fields, such as transform, sprite etc
 
-struct World;
+struct EntityManager;
 
 using System = std::function<void(EntityManager& ents, const std::vector<ActionState>& actions, const float& dt)>;
 
