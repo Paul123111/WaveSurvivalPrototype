@@ -2,7 +2,7 @@
 
 #include <memory>
 #include <SDL3/SDL.h>
-#include "system/physicsSystem.h"
+#include "system/physics.h"
 #include "system/renderer.h"
 
 void Engine::start() {
@@ -13,6 +13,7 @@ void Engine::start() {
     SDL_DestroyRenderer
     );
     m_timer.init();
+    m_textures.setRenderer(m_renderer.get());
 }
 
 void Engine::run() {
@@ -36,10 +37,10 @@ void Engine::input() {
 
 void Engine::update() {
     const float dt = m_timer.calculateDeltaTime();
-    PhysicsSystem::gravity(ents, dt),
-    PhysicsSystem::physicsTick(ents, dt);
-    PhysicsSystem::checkTilemapCollision(ents, m_tilemaps);
-    PhysicsSystem::constrain(ents);
+    Physics::gravity(ents, dt),
+    Physics::physicsTick(ents, dt);
+    Physics::checkTilemapCollision(ents, m_tilemaps);
+    Physics::constrain(ents);
     for (auto& updateSystem : m_systems) {
         updateSystem(ents, m_input.getActions(), dt);
     }
@@ -57,9 +58,9 @@ void Engine::close() {
 }
 
 void Engine::loadScene(SceneContext& scene) {
-    for (const std::string& pathName : scene.textures) {
-        m_textures.load(m_renderer.get(), pathName);
-    }
+    // for (const std::string& pathName : scene.textures) {
+    //     m_textures.load(m_renderer.get(), pathName);
+    // }
     m_systems = scene.systems;
     for (const auto& binding : scene.bindings) {
         m_input.setBinding(binding.scancode, binding.action);

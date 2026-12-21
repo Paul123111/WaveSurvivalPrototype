@@ -14,10 +14,10 @@ add_library(lib_engine STATIC
         component/tilemap.h
         system/tilemapSystem.cpp
         system/tilemapSystem.h
-        resource/tilemapDataManager.cpp
-        resource/tilemapDataManager.h
-        system/physicsSystem.cpp
-        system/physicsSystem.h
+        resource/TilemapManager.cpp
+        resource/TilemapManager.h
+        system/Physics.cpp
+        system/Physics.h
         timer.cpp
         timer.h
         world/EntityManager.cpp

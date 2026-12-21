@@ -6,7 +6,7 @@
 #include <SDL3/SDL.h>
 #include "timer.h"
 #include "resource/textureManager.h"
-#include "resource/tilemapDataManager.h"
+#include "resource/tilemapManager.h"
 #include "system/InputManager.h"
 #include "world/entityManager.h"
 #include "world/scene.h"
@@ -22,7 +22,7 @@ private:
     Timer m_timer;
     InputManager m_input;
     TextureManager m_textures;
-    TilemapDataManager m_tilemaps;
+    TilemapManager m_tilemaps;
     std::vector<System> m_systems;
     void input();
     void update();

@@ -5,17 +5,17 @@
 
 #include "SDL3_image/SDL_image.h"
 
-int TextureManager::load(SDL_Renderer* renderer, const std::string& filePath) {
-    int idExists = getId(filePath);
-    if (idExists != -1) {
+int TextureManager::load(const std::string& filePath) {
+    // check if already loaded
+    if (int idExists = getId(filePath); idExists != -1) {
         return idExists;
     }
-
+    // load texture
     SDL_Surface* surface = IMG_Load(("res/img/" + filePath).c_str());
     if (!surface) {
         SDL_Log("IMG_Load failed: %s", SDL_GetError());
     }
-    SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
+    SDL_Texture* texture = SDL_CreateTextureFromSurface(m_renderer, surface);
     if (texture == nullptr) {
         SDL_Log( "Unable to create texture from loaded pixels! SDL error: %s\n", SDL_GetError() );
     }
@@ -40,4 +40,8 @@ SDL_Texture* TextureManager::get(const int textureId) const {
     }
     std::cout << "Texture " << textureId << " not found" << std::endl;
     return nullptr;
+}
+
+void TextureManager::setRenderer(SDL_Renderer* renderer) {
+    m_renderer = renderer;
 }

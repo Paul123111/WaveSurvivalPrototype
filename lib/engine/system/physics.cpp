@@ -1,4 +1,4 @@
-#include "physicsSystem.h"
+#include "physics.h"
 #include <algorithm>
 #include <cmath>
 
@@ -6,7 +6,7 @@
 #include "component/constrain.h"
 #include "component/gravity.h"
 
-void PhysicsSystem::physicsTick(EntityManager& ents, const float& dt) {
+void Physics::physicsTick(EntityManager& ents, const float& dt) {
     const auto view = ents.view<Transform, Rigidbody>();
     for (int id : view) {
         auto& t = ents.get<Transform>(id);
@@ -16,7 +16,7 @@ void PhysicsSystem::physicsTick(EntityManager& ents, const float& dt) {
     }
 }
 
-void PhysicsSystem::gravity(EntityManager& ents, const float& dt) {
+void Physics::gravity(EntityManager& ents, const float& dt) {
     const auto view = ents.view<Rigidbody, Gravity>();
     for (int id : view) {
         auto& rb = ents.get<Rigidbody>(id);
@@ -29,7 +29,7 @@ void PhysicsSystem::gravity(EntityManager& ents, const float& dt) {
     }
 }
 
-void PhysicsSystem::constrain(EntityManager& ents) {
+void Physics::constrain(EntityManager& ents) {
     const auto view = ents.view<Transform, Hitbox, Constrain>();
     for (int id : view) {
         auto& t = ents.get<Transform>(id);
@@ -54,7 +54,7 @@ void PhysicsSystem::constrain(EntityManager& ents) {
     }
 }
 
-void PhysicsSystem::checkHitboxCollision(Transform& t, Hitbox& h, Transform& otherT, Hitbox& otherH, Rigidbody& m) {
+void Physics::checkHitboxCollision(Transform& t, Hitbox& h, Transform& otherT, Hitbox& otherH, Rigidbody& m) {
     float top = t.y;
     float bottom = t.y + h.height;
     float left = t.x;
@@ -82,7 +82,7 @@ void PhysicsSystem::checkHitboxCollision(Transform& t, Hitbox& h, Transform& oth
     }
 }
 
-void PhysicsSystem::checkTilemapCollision(EntityManager& ents, TilemapDataManager& tilemaps) {
+void Physics::checkTilemapCollision(EntityManager& ents, TilemapManager& tilemaps) {
     const auto tilemapView = ents.view<Tilemap>();
     const auto view = ents.view<Transform, Hitbox, Gravity, Rigidbody>();
     for (int tilemapId : tilemapView) {

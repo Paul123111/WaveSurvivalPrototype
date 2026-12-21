@@ -1,11 +1,15 @@
-#include "tilemapDataManager.h"
+#include "tilemapManager.h"
 
 #include <algorithm>
 #include <cassert>
 #include <iostream>
 #include <lodepng.h>
 
-int TilemapDataManager::load(const std::string& filename) {
+int TilemapManager::load(const std::string& filename) {
+    // check if already loaded
+    if (int idExists = getId(filename); idExists != -1) {
+        return idExists;
+    }
     // the vector image uses 4 bytes per pixel, ordered RGBARGBA
     std::vector<unsigned char> image;
     unsigned width, height;
@@ -34,7 +38,7 @@ int TilemapDataManager::load(const std::string& filename) {
     return static_cast<int>(m_filenames.size()-1);
 }
 
-int TilemapDataManager::getId(const std::string& filename) {
+int TilemapManager::getId(const std::string& filename) {
     auto tilemapDataExists = std::find(m_filenames.begin(), m_filenames.end(), filename);
     if (tilemapDataExists != m_filenames.end()) {
         return static_cast<int>(tilemapDataExists - m_filenames.begin());
@@ -42,7 +46,7 @@ int TilemapDataManager::getId(const std::string& filename) {
     return -1;
 }
 
-const TilemapData& TilemapDataManager::get(int tilemapDataId) const {
+const TilemapData& TilemapManager::get(int tilemapDataId) const {
     assert(tilemapDataId < m_tilemapDataVector.size() && tilemapDataId >= 0);
     return m_tilemapDataVector[tilemapDataId];
 }

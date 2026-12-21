@@ -18,7 +18,7 @@ public:
             pools[typeid(T)] = ComponentVector<T>(MAX_ENTITIES);
         }
         T component = T{std::forward<Args>(args)...};
-        auto& vec = std::any_cast<ComponentVector<T>&>(pools[typeid(T)]);;
+        auto& vec = std::any_cast<ComponentVector<T>&>(pools[typeid(T)]);
         vec.add(entityId, component);
         return vec.get(entityId);
     }

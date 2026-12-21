@@ -11,7 +11,7 @@
 #include "component/rigidbody.h"
 #include "component/sprite.h"
 #include "system/moveSystem.h"
-#include "system/physicsSystem.h"
+#include "system/physics.h"
 #include "system/tilemapSystem.h"
 
 int main(int argc, char *argv[]) {
@@ -19,7 +19,7 @@ int main(int argc, char *argv[]) {
     Engine engine;
 
     SceneContext testScene = SceneContext{
-        {"PrototypeTiles.png", "02-potion.png"},
+        {},
         {},
         {
             MoveSystem::jump,

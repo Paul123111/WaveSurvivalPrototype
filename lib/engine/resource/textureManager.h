@@ -10,10 +10,12 @@ class TextureManager
 private:
     std::vector<SDL_Texture*> m_textures;
     std::vector<std::string> m_pathNames;
+    SDL_Renderer* m_renderer;
 public:
-    int load(SDL_Renderer* renderer, const std::string& filePath);
+    int load(const std::string& filePath);
     int getId(const std::string& filePath);
     SDL_Texture* get(int textureId) const;
+    void setRenderer(SDL_Renderer* renderer);
 };
 
 #endif //WAVESURVIVALPROTOTYPE_TEXTUREMANAGER_H

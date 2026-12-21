@@ -31,7 +31,7 @@ void Renderer::drawSprites(SDL_Renderer* renderer, EntityManager& ents, const Te
     }
 }
 
-void Renderer::drawTilemaps(SDL_Renderer* renderer, EntityManager& ents, const TextureManager& textures, const TilemapDataManager tilemaps) {
+void Renderer::drawTilemaps(SDL_Renderer* renderer, EntityManager& ents, const TextureManager& textures, const TilemapManager tilemaps) {
     const auto view = ents.view<Tilemap>();
     for (int id : view) {
         auto tilemap = ents.get<Tilemap>(id);

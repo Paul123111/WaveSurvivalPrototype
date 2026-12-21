@@ -8,7 +8,7 @@
 
 using RGBA = std::array<unsigned char, 4>;
 
-class TilemapDataManager
+class TilemapManager
 {
 private:
     std::vector<TilemapData> m_tilemapDataVector;

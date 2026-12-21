@@ -4,17 +4,17 @@
 #include <algorithm>
 #include "entityList.h"
 #include "resource/textureManager.h"
-#include "resource/tilemapDataManager.h"
+#include "resource/tilemapManager.h"
 
 class EntityManager
 {
 private:
     EntityList m_ents;
     TextureManager& m_textures;
-    TilemapDataManager& m_tilemaps;
+    TilemapManager& m_tilemaps;
     int m_nextId = 0;
 public:
-    EntityManager(TextureManager& textures, TilemapDataManager& tilemaps);
+    EntityManager(TextureManager& textures, TilemapManager& tilemaps);
     int createEntity(float x, float y); // transform
     // for creating components with engine level resource managers
     void addSprite(int entityId, std::string filename, float rectX, float rectY, float rectW, float rectH);
