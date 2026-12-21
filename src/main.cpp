@@ -26,13 +26,13 @@ int main(int argc, char *argv[]) {
             MoveSystem::move,
         },
         {
-            {SDL_SCANCODE_W, +Action::Jump},
-            {SDL_SCANCODE_SPACE, +Action::Jump},
-            {SDL_SCANCODE_UP, +Action::Jump},
-            {SDL_SCANCODE_A, +Action::MoveLeft},
-            {SDL_SCANCODE_LEFT, +Action::MoveLeft},
-            {SDL_SCANCODE_D, +Action::MoveRight},
-            {SDL_SCANCODE_RIGHT, +Action::MoveRight},
+            {"w", +Action::Jump},
+            {"space", +Action::Jump},
+            {"up arrow", +Action::Jump},
+            {"a", +Action::MoveLeft},
+            {"left arrow", +Action::MoveLeft},
+            {"d", +Action::MoveRight},
+            {"right arrow", +Action::MoveRight},
         }
     };
 

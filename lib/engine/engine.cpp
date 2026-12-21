@@ -63,7 +63,7 @@ void Engine::loadScene(SceneContext& scene) {
     // }
     m_systems = scene.systems;
     for (const auto& binding : scene.bindings) {
-        m_input.setBinding(binding.scancode, binding.action);
+        m_input.getBindings().setBinding(binding.key, binding.action);
     }
 }
 

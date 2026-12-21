@@ -27,14 +27,14 @@ struct EngineEntityData
 
 struct InputBinding
 {
-    SDL_Scancode scancode;
+    std::string key;
     int action;
 };
 
 struct SceneContext
 {
-    std::vector<std::string> textures;
-    std::vector<EngineEntityData> entities;
+    std::vector<std::string> textures; // no longer needed
+    std::vector<EngineEntityData> entities; // no longer needed
     std::vector<System> systems;
     std::vector<InputBinding> bindings;
 };

@@ -14,18 +14,40 @@ struct ActionState
     bool held = false;
 };
 
+class Bindings {
+private:
+    std::array<int, SDL_SCANCODE_COUNT> m_bindings{};
+    std::vector<ActionState>& m_actions;
+    std::unordered_map<std::string, SDL_Scancode> m_scancodeDictionary{
+        {"up arrow", SDL_SCANCODE_UP},
+        {"down arrow", SDL_SCANCODE_DOWN},
+        {"left arrow", SDL_SCANCODE_LEFT},
+        {"right arrow", SDL_SCANCODE_RIGHT},
+        {"w", SDL_SCANCODE_W},
+        {"a", SDL_SCANCODE_A},
+        {"s", SDL_SCANCODE_S},
+        {"d", SDL_SCANCODE_D},
+        {"space", SDL_SCANCODE_SPACE},
+    };
+public:
+    explicit Bindings(std::vector<ActionState>& actions);
+    void setBinding(std::string key, int action);
+    int getBinding(SDL_Scancode scancode) const;
+    int getBinding(int scancode) const;
+};
+
 class InputManager
 {
 private:
     std::vector<ActionState> m_actions = std::vector{ActionState()};
-    std::array<int, SDL_SCANCODE_COUNT> m_bindings{};
+    Bindings m_bindings = Bindings(m_actions);
     std::unordered_map<std::string, SDL_Scancode> m_stringsToBindings = std::unordered_map<std::string, SDL_Scancode>();
 public:
     void reset();
     void poll(SDL_Event& event);
     void keyboardState();
-    void setBinding(SDL_Scancode scancode, int action); // TODO have map of string to scancodes to decouple sdl from game logic
     std::vector<ActionState> getActions() const;
+    Bindings& getBindings();
 };
 
 #endif //WAVESURVIVALPROTOTYPE_INPUTMANAGER_H
