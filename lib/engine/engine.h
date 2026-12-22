@@ -9,8 +9,9 @@
 #include "resource/tilemapManager.h"
 #include "system/InputManager.h"
 #include "world/entityManager.h"
-#include "world/scene.h"
 
+using System = std::function<void(EntityManager& ents, const std::vector<ActionState>& actions, const float& dt)>;
+using CreateScene = std::function<void(EntityManager& ents, Bindings& bindings, std::vector<System>& systems)>;
 
 class Engine
 {
@@ -24,6 +25,7 @@ private:
     TextureManager m_textures;
     TilemapManager m_tilemaps;
     std::vector<System> m_systems;
+    EntityManager m_ents = EntityManager(m_textures, m_tilemaps);
     void input();
     void update();
     void render();
@@ -31,8 +33,8 @@ public:
     void start();
     void run();
     void close();
-    void loadScene(SceneContext& scene);
-    EntityManager ents = EntityManager(m_textures, m_tilemaps);
+    void clearScene();
+    void loadScene(const CreateScene& scene);
 };
 
 #endif //WAVESURVIVALPROTOTYPE_ENGINE_H

@@ -34,6 +34,7 @@ public:
     void setBinding(std::string key, int action);
     int getBinding(SDL_Scancode scancode) const;
     int getBinding(int scancode) const;
+    void clearBindings();
 };
 
 class InputManager

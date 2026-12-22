@@ -51,3 +51,10 @@ int Bindings::getBinding(SDL_Scancode scancode) const {
 int Bindings::getBinding(int scancode) const {
     return m_bindings[scancode];
 }
+
+void Bindings::clearBindings() {
+    for (auto& binding : m_bindings) {
+        binding = 0;
+    }
+    m_actions.resize(1, ActionState());
+}

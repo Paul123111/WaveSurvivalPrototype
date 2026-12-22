@@ -1,5 +1,4 @@
 add_library(lib_engine STATIC
-        world/scene.h
         world/entityList.h
         engine.cpp
         engine.h

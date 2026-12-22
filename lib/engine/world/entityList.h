@@ -36,6 +36,10 @@ public:
         }
         return std::any_cast<ComponentVector<T>&>(pools[typeid(T)]).sparseSet.getDenseSet();
     }
+
+    void clear() {
+        pools.clear();
+    }
 };
 
 #endif //WAVESURVIVALPROTOTYPE_ENTITYLIST_H

@@ -15,6 +15,7 @@ private:
     int m_nextId = 0;
 public:
     EntityManager(TextureManager& textures, TilemapManager& tilemaps);
+    void clear();
     int createEntity(float x, float y); // transform
     // for creating components with engine level resource managers
     void addSprite(int entityId, std::string filename, float rectX, float rectY, float rectW, float rectH);

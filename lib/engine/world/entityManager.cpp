@@ -20,3 +20,7 @@ void EntityManager::addTilemap(int entityId, std::string tilemapFilename, std::s
     int textureId = m_textures.load(textureFilename);
     m_ents.add<Tilemap>(entityId, tileSize, tilemapId, textureId, collision);
 }
+
+void EntityManager::clear() {
+    m_ents.clear();
+}

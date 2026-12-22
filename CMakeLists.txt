@@ -62,7 +62,11 @@ add_executable(WaveSurvivalPrototype
         src/system/moveSystem.h
         src/component/jump.h
         src/component/playerWalkInput.h
-        src/action.h
+        src/scene/action.h
+        src/scene/scene.cpp
+        src/scene/scene.h
+        src/scene/testScene.cpp
+        src/scene/testScene.h
 )
 target_link_libraries(WaveSurvivalPrototype PRIVATE SDL3-shared lib_engine)
 

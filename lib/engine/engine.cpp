@@ -37,19 +37,19 @@ void Engine::input() {
 
 void Engine::update() {
     const float dt = m_timer.calculateDeltaTime();
-    Physics::gravity(ents, dt),
-    Physics::physicsTick(ents, dt);
-    Physics::checkTilemapCollision(ents, m_tilemaps);
-    Physics::constrain(ents);
+    Physics::gravity(m_ents, dt),
+    Physics::physicsTick(m_ents, dt);
+    Physics::checkTilemapCollision(m_ents, m_tilemaps);
+    Physics::constrain(m_ents);
     for (auto& updateSystem : m_systems) {
-        updateSystem(ents, m_input.getActions(), dt);
+        updateSystem(m_ents, m_input.getActions(), dt);
     }
 }
 
 void Engine::render() {
     Renderer::drawBackground(m_renderer.get());
-    Renderer::drawTilemaps(m_renderer.get(), ents, m_textures, m_tilemaps);
-    Renderer::drawSprites(m_renderer.get(), ents, m_textures);
+    Renderer::drawTilemaps(m_renderer.get(), m_ents, m_textures, m_tilemaps);
+    Renderer::drawSprites(m_renderer.get(), m_ents, m_textures);
     Renderer::render(m_renderer.get());
 }
 
@@ -57,13 +57,14 @@ void Engine::close() {
     SDL_Quit();
 }
 
-void Engine::loadScene(SceneContext& scene) {
-    // for (const std::string& pathName : scene.textures) {
-    //     m_textures.load(m_renderer.get(), pathName);
-    // }
-    m_systems = scene.systems;
-    for (const auto& binding : scene.bindings) {
-        m_input.getBindings().setBinding(binding.key, binding.action);
-    }
+void Engine::clearScene() {
+    m_systems.clear();
+    m_input.getBindings().clearBindings();
+    m_ents.clear();
+}
+
+void Engine::loadScene(const CreateScene& createScene) {
+    clearScene();
+    createScene(m_ents, m_input.getBindings(), m_systems);
 }
 

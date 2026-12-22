@@ -1,5 +1,5 @@
 #include "moveSystem.h"
-#include "../action.h"
+#include "../scene/action.h"
 #include "../component/jump.h"
 #include "../component/playerWalkInput.h"
 #include "component/rigidbody.h"

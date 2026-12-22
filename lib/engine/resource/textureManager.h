@@ -10,7 +10,7 @@ class TextureManager
 private:
     std::vector<SDL_Texture*> m_textures;
     std::vector<std::string> m_pathNames;
-    SDL_Renderer* m_renderer;
+    SDL_Renderer* m_renderer = nullptr;
 public:
     int load(const std::string& filePath);
     int getId(const std::string& filePath);
