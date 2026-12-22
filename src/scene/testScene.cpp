@@ -1,9 +1,8 @@
-#include "testScene.h"
 #include "action.h"
 #include "scene.h"
 #include "../system/moveSystem.h"
 
-void TestScene::testScene(EntityManager& ents, Bindings& bindings, std::vector<System>& systems) {
+void Scene::testScene(EntityManager& ents, Bindings& bindings, std::vector<System>& systems) {
     // scenes are set using functions, adding the input bindings, entities, and systems that will run on scene startup
     systems = {
         MoveSystem::jump,

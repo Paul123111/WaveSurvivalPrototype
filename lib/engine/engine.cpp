@@ -5,7 +5,7 @@
 #include "system/physics.h"
 #include "system/renderer.h"
 
-void Engine::start() {
+void Engine::start(const CreateScene& createScene) {
     SDL_Init(SDL_INIT_VIDEO);
     m_window = SDL_CreateWindow("WaveSurvivalPrototype", 800, 512, 0);
     m_renderer = std::unique_ptr<SDL_Renderer, std::function<void(SDL_Renderer *)>>(
@@ -14,6 +14,7 @@ void Engine::start() {
     );
     m_timer.init();
     m_textures.setRenderer(m_renderer.get());
+    loadScene(createScene);
 }
 
 void Engine::run() {

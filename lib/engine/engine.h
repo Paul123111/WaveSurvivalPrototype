@@ -30,11 +30,11 @@ private:
     void update();
     void render();
 public:
-    void start();
+    void start(const CreateScene& createScene);
     void run();
     void close();
     void clearScene();
-    void loadScene(const CreateScene& scene);
+    void loadScene(const CreateScene& createScene);
 };
 
 #endif //WAVESURVIVALPROTOTYPE_ENGINE_H

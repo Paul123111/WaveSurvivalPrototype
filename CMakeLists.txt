@@ -66,7 +66,6 @@ add_executable(WaveSurvivalPrototype
         src/scene/scene.cpp
         src/scene/scene.h
         src/scene/testScene.cpp
-        src/scene/testScene.h
 )
 target_link_libraries(WaveSurvivalPrototype PRIVATE SDL3-shared lib_engine)
 
